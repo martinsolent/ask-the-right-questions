@@ -1,0 +1,428 @@
+{
+  "notes": [
+    {
+      "x": 0,
+      "y": 0,
+      "w": 700,
+      "h": 114,
+      "text": "Plan a UX survey",
+      "kind": "text",
+      "size": 40,
+      "colour": "#ffffff"
+    },
+    {
+      "x": 0,
+      "y": 130,
+      "w": 700,
+      "h": 218,
+      "text": "You are going to plan a survey about an app: what people think of using it, or what they thought when they used it. Work through the sections from left to right, one at a time. About 90 minutes in all, in groups of three or four.\n\nThe notes already on the board are prompts and examples. Change them, replace them or add your own. At the end you will type your survey into JISC Online Surveys. Ask your tutor to look at it before you send the link to anyone.",
+      "kind": "text",
+      "size": 16,
+      "colour": "#ffffff"
+    },
+    {
+      "x": 760,
+      "y": 0,
+      "w": 560,
+      "h": 357,
+      "text": "Six rules for survey questions\n\n1. Write questions, not statements. Ask \"How happy are you?\" rather than \"I am happy\".\n2. Label every answer option in words. Not numbers on their own, and not just the two ends of a scale.\n3. One idea per question. Split \"How happy and engaged are you?\" into two.\n4. Keep the language positive and simple. No negative or reverse-worded questions.\n5. Give at least five options on a scale.\n6. Space the options evenly. Keep \"Not applicable\" apart from the main scale.",
+      "kind": "text",
+      "size": 16,
+      "colour": "#ffffff"
+    },
+    {
+      "x": 1360,
+      "y": 0,
+      "w": 560,
+      "h": 311,
+      "text": "Also\n\n- Ask the important questions first.\n- Make sure every question applies to everyone.\n- Use several related questions as a scale, rather than one single question.\n- Keep the layout the same all the way through.\n- Put sensitive questions, such as age or gender, last.\n\nSource: Imperial College London (2018), Best practice in questionnaire design.",
+      "kind": "text",
+      "size": 16,
+      "colour": "#ffffff"
+    },
+    {
+      "x": 20,
+      "y": 483,
+      "w": 640,
+      "h": 102,
+      "text": "Agree what you want to learn and who you will ask. Keep it to one app. Write a sentence on each yellow note.",
+      "kind": "text",
+      "size": 16,
+      "colour": "#ffffff"
+    },
+    {
+      "x": 20,
+      "y": 605,
+      "text": "The app we are asking about:\n\n",
+      "colour": "#fff3a3"
+    },
+    {
+      "x": 240,
+      "y": 605,
+      "text": "What we want to find out:\n\n",
+      "colour": "#fff3a3"
+    },
+    {
+      "x": 460,
+      "y": 605,
+      "text": "Who we will ask:\n(people who use it, have used it, or both?)\n",
+      "colour": "#fff3a3"
+    },
+    {
+      "x": 20,
+      "y": 820,
+      "text": "Why it matters to the people who design the app:\n",
+      "colour": "#fff3a3"
+    },
+    {
+      "x": 240,
+      "y": 820,
+      "text": "Example aim:\nFind out how easy students find it to book a study room in the library app.",
+      "colour": "#ffffff"
+    },
+    {
+      "x": 740,
+      "y": 483,
+      "w": 640,
+      "h": 125,
+      "text": "Your survey opens with a short introduction and one consent question. Draft both here. In JISC, make the consent question required and send anyone who says No to the end of the survey.",
+      "kind": "text",
+      "size": 16,
+      "colour": "#ffffff"
+    },
+    {
+      "x": 740,
+      "y": 628,
+      "text": "Who we are, why we are asking and how long it takes\n",
+      "colour": "#bfe3ff"
+    },
+    {
+      "x": 960,
+      "y": 628,
+      "text": "Taking part is voluntary. How can someone stop or withdraw?\n",
+      "colour": "#bfe3ff"
+    },
+    {
+      "x": 1180,
+      "y": 628,
+      "text": "What we collect, who sees it and how long we keep it. Is it anonymous?\n",
+      "colour": "#bfe3ff"
+    },
+    {
+      "x": 740,
+      "y": 843,
+      "text": "Who to contact with questions\n",
+      "colour": "#bfe3ff"
+    },
+    {
+      "x": 960,
+      "y": 843,
+      "text": "Consent question: wording and answer options\n",
+      "colour": "#bfe3ff"
+    },
+    {
+      "x": 1180,
+      "y": 843,
+      "text": "Example\nDo you agree to take part in this survey?\nYes\nNo",
+      "colour": "#ffffff"
+    },
+    {
+      "x": 1460,
+      "y": 483,
+      "w": 640,
+      "h": 102,
+      "text": "Each orange question breaks at least one of the six rules. Say which rule, then write a better version on a new note beside it.",
+      "kind": "text",
+      "size": 16,
+      "colour": "#ffffff"
+    },
+    {
+      "x": 1460,
+      "y": 605,
+      "text": "The app is easy to use.\n\nAgree / Disagree",
+      "colour": "#ffd3a1"
+    },
+    {
+      "x": 1680,
+      "y": 605,
+      "text": "How easy and fast was it to find your account settings?",
+      "colour": "#ffd3a1"
+    },
+    {
+      "x": 1900,
+      "y": 605,
+      "text": "Was the menu not hard to find?\n\nYes / No",
+      "colour": "#ffd3a1"
+    },
+    {
+      "x": 1460,
+      "y": 820,
+      "text": "How easy was the app to use?\n1   2   3   4   5\n(1 is very hard, 5 is very easy)",
+      "colour": "#ffd3a1"
+    },
+    {
+      "x": 1680,
+      "y": 820,
+      "text": "How was the app?\n\nBad\nOk\nGood",
+      "colour": "#ffd3a1"
+    },
+    {
+      "x": 20,
+      "y": 1204,
+      "w": 640,
+      "h": 125,
+      "text": "Each person writes three or four closed questions, one idea each. Every question needs at least five answer options, all labelled in words. Keep \"Not applicable\" on its own, away from the scale.",
+      "kind": "text",
+      "size": 16,
+      "colour": "#ffffff"
+    },
+    {
+      "x": 20,
+      "y": 1349,
+      "text": "Topic: finding things\n\nQuestion:\n\nOptions:",
+      "colour": "#c8f0b8"
+    },
+    {
+      "x": 240,
+      "y": 1349,
+      "text": "Topic: completing a task\n\nQuestion:\n\nOptions:",
+      "colour": "#c8f0b8"
+    },
+    {
+      "x": 460,
+      "y": 1349,
+      "text": "Topic: trust\n\nQuestion:\n\nOptions:",
+      "colour": "#c8f0b8"
+    },
+    {
+      "x": 20,
+      "y": 1564,
+      "text": "Topic: recommending the app\n\nQuestion:\n\nOptions:",
+      "colour": "#c8f0b8"
+    },
+    {
+      "x": 240,
+      "y": 1564,
+      "text": "Example scale\nVery hard\nHard\nNeither easy nor hard\nEasy\nVery easy",
+      "colour": "#ffffff"
+    },
+    {
+      "x": 460,
+      "y": 1564,
+      "text": "Not applicable\n\nKeep this as a separate option, away from the scale.",
+      "colour": "#ffffff"
+    },
+    {
+      "x": 740,
+      "y": 1204,
+      "w": 640,
+      "h": 125,
+      "text": "Write two or three open questions. Use these as a starting point, then write your own about your app. Each one must be a real question and ask about one thing only.",
+      "kind": "text",
+      "size": 16,
+      "colour": "#ffffff"
+    },
+    {
+      "x": 740,
+      "y": 1349,
+      "text": "What did you like most about the app?",
+      "colour": "#ffc2d6"
+    },
+    {
+      "x": 960,
+      "y": 1349,
+      "text": "What was the most frustrating part of using the app?",
+      "colour": "#ffc2d6"
+    },
+    {
+      "x": 1180,
+      "y": 1349,
+      "text": "What one change would make the app better for you?",
+      "colour": "#ffc2d6"
+    },
+    {
+      "x": 740,
+      "y": 1564,
+      "text": "Weak example\nAny comments?\n\nRewrite it as a question.",
+      "colour": "#ffffff"
+    },
+    {
+      "x": 1460,
+      "y": 1204,
+      "w": 640,
+      "h": 148,
+      "text": "Drag your question notes from sections 3 to 5 in beside the page they belong on. Important questions go first, personal ones last. If a question does not apply to everyone, add a screening question before it, such as: Have you used the app in the last month?",
+      "kind": "text",
+      "size": 16,
+      "colour": "#ffffff"
+    },
+    {
+      "x": 1460,
+      "y": 1372,
+      "text": "Page 1\nIntroduction and consent",
+      "colour": "#ddccff"
+    },
+    {
+      "x": 1680,
+      "y": 1372,
+      "text": "Page 2\nScreening question, if you need one",
+      "colour": "#ddccff"
+    },
+    {
+      "x": 1900,
+      "y": 1372,
+      "text": "Page 3\nMain questions, most important first",
+      "colour": "#ddccff"
+    },
+    {
+      "x": 1460,
+      "y": 1587,
+      "text": "Page 4\nOpen questions",
+      "colour": "#ddccff"
+    },
+    {
+      "x": 1680,
+      "y": 1587,
+      "text": "Last page\nAbout you, if you need it at all, then thank you",
+      "colour": "#ddccff"
+    },
+    {
+      "x": 20,
+      "y": 2148,
+      "w": 640,
+      "h": 148,
+      "text": "Swap boards with another group. Use the teal notes to check their survey against the rules, and leave one thing that works and one thing to change. Then swap back and revise. Finally, ask one person outside the group to try it on their phone.",
+      "kind": "text",
+      "size": 16,
+      "colour": "#ffffff"
+    },
+    {
+      "x": 20,
+      "y": 2316,
+      "text": "Rules check 1 to 3\nQuestions, not statements:\nEvery option labelled:\nOne idea per question:",
+      "colour": "#b2ece3"
+    },
+    {
+      "x": 240,
+      "y": 2316,
+      "text": "Rules check 4 to 6\nPositive, simple words:\nAt least five options:\n\"Not applicable\" apart:",
+      "colour": "#b2ece3"
+    },
+    {
+      "x": 460,
+      "y": 2316,
+      "text": "Order check\nImportant first?\nSensitive last?\nApplies to everyone?",
+      "colour": "#b2ece3"
+    },
+    {
+      "x": 20,
+      "y": 2531,
+      "text": "What works well:\n",
+      "colour": "#b2ece3"
+    },
+    {
+      "x": 240,
+      "y": 2531,
+      "text": "One thing to change:\n",
+      "colour": "#b2ece3"
+    },
+    {
+      "x": 460,
+      "y": 2531,
+      "text": "Pilot\nTried by:\nTime taken:\nWhat confused them:",
+      "colour": "#b2ece3"
+    },
+    {
+      "x": 740,
+      "y": 2148,
+      "w": 640,
+      "h": 102,
+      "text": "Put your final notes into JISC Online Surveys, one question per note. Press Save my work and hand that file in with the link to your survey.",
+      "kind": "text",
+      "size": 16,
+      "colour": "#ffffff"
+    },
+    {
+      "x": 740,
+      "y": 2270,
+      "text": "Scale question\nUse a single choice question. Put a word on every option.",
+      "colour": "#ffffff"
+    },
+    {
+      "x": 960,
+      "y": 2270,
+      "text": "Open question\nUse a free text question. One question per box.",
+      "colour": "#ffffff"
+    },
+    {
+      "x": 1180,
+      "y": 2270,
+      "text": "Consent\nA required Yes / No question on the first page. Anyone who says No goes to the end.",
+      "colour": "#ffffff"
+    },
+    {
+      "x": 740,
+      "y": 2485,
+      "text": "Before you share the link\nPreview it on a phone and on a computer.",
+      "colour": "#ffffff"
+    }
+  ],
+  "sections": [
+    {
+      "x": 0,
+      "y": 427,
+      "w": 680,
+      "h": 628,
+      "title": "1. Aim and audience (10 min)"
+    },
+    {
+      "x": 720,
+      "y": 427,
+      "w": 680,
+      "h": 651,
+      "title": "2. Consent and introduction (10 min)"
+    },
+    {
+      "x": 1440,
+      "y": 427,
+      "w": 680,
+      "h": 628,
+      "title": "3. Fix the questions (15 min)"
+    },
+    {
+      "x": 0,
+      "y": 1148,
+      "w": 680,
+      "h": 651,
+      "title": "4. Main questions (20 min)"
+    },
+    {
+      "x": 720,
+      "y": 1148,
+      "w": 680,
+      "h": 651,
+      "title": "5. Open questions (10 min)"
+    },
+    {
+      "x": 1440,
+      "y": 1148,
+      "w": 680,
+      "h": 874,
+      "title": "6. Order the survey (10 min)"
+    },
+    {
+      "x": 0,
+      "y": 2092,
+      "w": 680,
+      "h": 674,
+      "title": "7. Peer review and pilot (15 min)"
+    },
+    {
+      "x": 720,
+      "y": 2092,
+      "w": 680,
+      "h": 628,
+      "title": "8. Build it in JISC"
+    }
+  ]
+}

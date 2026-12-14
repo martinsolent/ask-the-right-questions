@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan a UX survey: about the activity</title>
+<meta name="description" content="A group activity where students plan a survey about an app on a sticky note board, then build it in JISC Online Surveys. Watch the walkthrough and see what to try if a group gets stuck.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#f6f8fa; --card:#fff; --text:#1f2328; --muted:#59636e; --line:#d1d9e0; --accent:#0969da; --accent-text:#fff; --note:#fff3a3; --note-line:#c9b84a; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#0d1117; --card:#151b23; --text:#e6edf3; --muted:#9198a1; --line:#30363d; --accent:#4493f8; --accent-text:#0d1117; --note-line:#8a7d2b; }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--accent); }
+a:focus-visible, summary:focus-visible, video:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--card); padding: 8px 14px; z-index: 10; }
+.skip:focus { left: 8px; top: 8px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+header.top { background: var(--card); border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding-top: 12px; padding-bottom: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; color: var(--text); text-decoration: none; margin-right: auto; }
+.brand i { width: 24px; height: 24px; background: var(--note); border: 1px solid var(--note-line); border-radius: 3px; box-shadow: 2px 2px 0 rgba(0,0,0,.18); transform: rotate(-6deg); }
+nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { display: inline-block; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--text); text-decoration: none; font-weight: 500; font-size: 16px; }
+.btn:hover { border-color: var(--muted); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 700; }
+.btn.primary:hover { filter: brightness(1.08); }
+
+.hero { padding: 48px 0 40px; }
+.hero .wrap { display: grid; grid-template-columns: 1fr 1.25fr; gap: 36px; align-items: center; }
+h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.12; margin: 0 0 16px; letter-spacing: -.5px; }
+.lead { font-size: 20px; color: var(--muted); margin: 0 0 24px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.shot { margin: 0; }
+.shot img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.12); background: var(--card); }
+.shot figcaption { color: var(--muted); font-size: 15px; margin-top: 8px; }
+
+section { padding: 40px 0; }
+section + section { border-top: 1px solid var(--line); }
+h2 { font-size: 28px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -.3px; }
+.sub { color: var(--muted); margin: 0 0 24px; max-width: 62ch; }
+
+.video { max-width: 900px; }
+video { width: 100%; height: auto; display: block; border-radius: 12px; background: #000; border: 1px solid var(--line); aspect-ratio: 16 / 9; }
+.video p { color: var(--muted); font-size: 15px; margin: 10px 0 0; }
+details.transcript { margin-top: 12px; }
+details.transcript h3 { font-size: 16px; margin: 10px 0 2px; color: var(--muted); }
+details.transcript p { color: var(--text); font-size: 16px; }
+
+.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; max-width: 760px; }
+.steps li { counter-increment: s; display: flex; gap: 14px; align-items: flex-start; }
+.steps li::before { content: counter(s); flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--note); color: #1f2328; border: 1px solid var(--note-line); font-weight: 700; display: grid; place-items: center; margin-top: 1px; }
+.time { color: var(--muted); font-size: 15px; margin-left: 4px; }
+.task { color: var(--muted); }
+
+.guide { max-width: 800px; display: grid; gap: 8px; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 0 18px; }
+details[open] { padding-bottom: 14px; }
+summary { cursor: pointer; font-weight: 700; padding: 13px 0; }
+details p, details ul, details ol { margin: 0 0 10px; }
+details ul, details ol { padding-left: 22px; }
+details li { margin-bottom: 4px; }
+details.transcript { background: transparent; border: 0; padding: 0; }
+details.transcript summary { padding-left: 0; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.card h3 { margin: 0 0 6px; font-size: 19px; line-height: 1.3; }
+.card p { margin: 0; color: var(--muted); font-size: 16px; }
+
+.gallery { display: grid; grid-template-columns: 1.4fr 1.4fr .6fr; gap: 16px; align-items: start; }
+.gallery .shot img { box-shadow: none; }
+
+footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 16px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; }
+footer .links { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+
+@media (max-width: 800px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: 1fr 1fr; }
+  .gallery .shot:last-child { grid-column: span 2; max-width: 260px; }
+  .lead { font-size: 18px; }
+  footer .links { margin-left: 0; }
+}
+@media (max-width: 480px) { header.top nav { width: 100%; } header.top nav .btn { flex: 1; text-align: center; padding: 9px 8px; font-size: 15px; } .gallery { grid-template-columns: 1fr; } .gallery .shot:last-child { grid-column: auto; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="about.html"><i aria-hidden="true"></i>Plan a UX survey</a>
+    <nav aria-label="Main">
+      <a class="btn" href="https://github.com/martinsolent/survey-planning">Back to the repository</a>
+      <a class="btn primary" href="index.html">Open the task</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Plan a survey about an app, step by step</h1>
+        <p class="lead">In groups of three or four, students plan a survey about an app that people use or have used. They write the consent question, fix poor questions, draft scaled and open questions, check each other's work, and then build it in JISC Online Surveys.</p>
+        <div class="actions">
+          <a class="btn primary" href="index.html">Open the task</a>
+          <a class="btn" href="#video">Watch the walkthrough</a>
+          <a class="btn" href="https://github.com/martinsolent/survey-planning">Back to the repository</a>
+        </div>
+      </div>
+      <figure class="shot">
+        <img src="assets/interface.jpg" width="1600" height="900" alt="The survey planning board in Sticky Notes, with the first two stages laid out as coloured sections and the guide panel open on the right, listing the stages with tick boxes.">
+      </figure>
+    </div>
+  </div>
+
+  <section id="video">
+    <div class="wrap">
+      <h2>Watch the walkthrough</h2>
+      <p class="sub">The task from start to finish, stage by stage, with ideas for each point where a group might get stuck.</p>
+      <div class="video">
+        <video controls preload="metadata" poster="assets/interface.jpg">
+          <source src="walkthrough.mp4" type="video/mp4">
+          <track kind="captions" src="walkthrough.vtt" srclang="en" label="English">
+          Your browser can't play this video. The transcript below has the same information.
+        </video>
+        <p>3 minutes 13 seconds, with a narrator. Captions are available from the video controls.</p>
+        <details class="transcript">
+          <summary>Read the transcript</summary>
+          <h3>What this is</h3><p>This is a survey planning activity. Your group plans a survey about an app that people use, or have used, and then builds it in Jisc Online Surveys. It takes about ninety minutes, in groups of three or four, and you plan it all on a sticky note board.</p>
+          <h3>The guide panel</h3><p>The guide on the right lists the eight stages, in order. Tick a stage when your group has finished it. Go to stage takes you to that part of the board. If you get stuck, open the Stuck box under a stage for ideas. The Close button hides the guide when you want more room.</p>
+          <h3>Stage 1: aim and audience</h3><p>Stage one is the aim and the audience. You have ten minutes. Decide which app you&#x27;re asking about, what you want to find out, and who you&#x27;ll ask. Pick an app everyone in the group has used, and keep the aim small. One app and one question about it is plenty.</p>
+          <h3>Stage 2: introduction and consent</h3><p>Stage two is the introduction and consent. Say who you are, how long it takes, that taking part is voluntary, what happens to the answers, and who to contact. Then write one consent question. Keep it to a plain yes or no.</p>
+          <h3>Stage 3: fix the questions</h3><p>In stage three, every orange note is a poor question. Work out which of the six rules it breaks, then write a better version on a new note beside it. If a question has an &quot;and&quot; in it, it might be two questions. If it asks people to agree or disagree, turn it into a real question.</p>
+          <h3>Stage 4: main questions</h3><p>Stage four is where you write your main questions. Each person writes three or four. Every scale needs at least five options, with a word on every one. Keep Not applicable on its own, away from the scale. If you&#x27;re not sure where to start, pick one thing people do in the app, and ask how easy it was.</p>
+          <h3>Stage 5: open questions</h3><p>Stage five is for open questions. Write two or three that people answer in their own words. Each one must be a real question. &quot;Any comments?&quot; is not a question. Start with what, which or how.</p>
+          <h3>Stage 6: order the survey</h3><p>In stage six, put your notes in the order people will see them. The question you most need answered goes first, and personal ones, like age, go last. If a question doesn&#x27;t apply to everyone, add a screening question before it.</p>
+          <h3>Stage 7: peer review and pilot</h3><p>Stage seven is peer review. Swap boards with another group and check their survey against the six rules. Say one thing that works well, then one thing to change. Then ask someone outside your group to try the survey on their phone, and watch where they pause. That&#x27;s usually where the wording is unclear.</p>
+          <h3>Stage 8: build it in JISC</h3><p>Last, type your survey into Jisc Online Surveys. Do the consent page first and make that question required. Use the same layout for every scale, and preview it on a phone. Then press Save my work, and hand in that file with the link to your survey.</p>
+          <h3>If you get stuck</h3><p>If you get stuck at any point, open the Stuck box under your stage. Look at the white example notes, and read the six rules again. If you have too many ideas, keep the best three or four. Ask another group what they did, and then ask your tutor. If you lose your place on the board, press the percentage button to get back to one hundred percent, or hold the space bar and drag.</p>
+          <h3>Finish</h3><p>That&#x27;s the survey planning activity. You&#x27;ll find the link to open it just below this video.</p>
+          
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="stages">
+    <div class="wrap">
+      <h2>The eight stages</h2>
+      <p class="sub">About 90 minutes in all. The same list sits in the guide panel on the right of the task, where groups can tick each stage off.</p>
+      <ol class="steps">
+        <li><div><strong>Aim and audience</strong> <span class="time">10 min</span><br><span class="task">Write down the app, what you want to find out, and who you will ask.</span></div></li>
+        <li><div><strong>Consent and introduction</strong> <span class="time">10 min</span><br><span class="task">Draft a short introduction and one consent question.</span></div></li>
+        <li><div><strong>Fix the questions</strong> <span class="time">15 min</span><br><span class="task">Find the rule each orange question breaks, then write a better version beside it.</span></div></li>
+        <li><div><strong>Main questions</strong> <span class="time">20 min</span><br><span class="task">Each person writes three or four closed questions, with at least five options on every scale.</span></div></li>
+        <li><div><strong>Open questions</strong> <span class="time">10 min</span><br><span class="task">Write two or three questions that people answer in their own words.</span></div></li>
+        <li><div><strong>Order the survey</strong> <span class="time">10 min</span><br><span class="task">Put your notes in the order people will see them.</span></div></li>
+        <li><div><strong>Peer review and pilot</strong> <span class="time">15 min</span><br><span class="task">Check another group&#x27;s survey against the rules, then revise your own.</span></div></li>
+        <li><div><strong>Build it in JISC</strong><br><span class="task">Type the final survey into JISC Online Surveys and hand in your work.</span></div></li>
+        
+      </ol>
+    </div>
+  </section>
+
+  <section id="stuck">
+    <div class="wrap">
+      <h2>If a group gets stuck</h2>
+      <p class="sub">These are the prompts in the Stuck box under each stage of the guide.</p>
+      <div class="guide">
+        <details>
+          <summary>1. Aim and audience</summary>
+          <ul><li>Pick an app everyone in the group has used, or one the class already uses.</li><li>Finish this sentence: We want to find out how people feel about ___ when they ___.</li><li>Think about two kinds of people: those who use the app now, and those who tried it and stopped.</li><li>Keep the aim small. One app and one thing about it is plenty.</li></ul>
+        </details>
+        <details>
+          <summary>2. Consent and introduction</summary>
+          <ul><li>Imagine you are the person being asked. What would you want to know before saying yes?</li><li>Cover who you are, how long it takes, that taking part is voluntary, what happens to the answers, and who to contact.</li><li>Say people can stop at any time.</li><li>Keep the consent question to a plain Yes or No.</li></ul>
+        </details>
+        <details>
+          <summary>3. Fix the questions</summary>
+          <ul><li>Check each question against the six rules at the top of the board, one rule at a time.</li><li>If a question has &quot;and&quot; in it, it may be two questions.</li><li>If it asks people to agree or disagree, turn it into a question, such as: How easy was it to find your settings?</li><li>If the answers are only numbers, or only the two ends have words, put a word on every option.</li><li>A &quot;not&quot; in the question makes it hard to answer. Say it the positive way round.</li></ul>
+        </details>
+        <details>
+          <summary>4. Main questions</summary>
+          <ul><li>Start from one thing people do in the app, such as finding something or finishing a task, and ask how easy it was.</li><li>Copy the pattern of the example scale: five words running from one end to the other, with a middle point.</li><li>Keep &quot;Not applicable&quot; on its own, apart from the scale.</li><li>Not sure it is one idea? Try answering it yourself. If you hesitate between two answers, split it in two.</li></ul>
+        </details>
+        <details>
+          <summary>5. Open questions</summary>
+          <ul><li>Each one has to be a question. &quot;Any comments?&quot; is not.</li><li>Start with What, Which or How. A question that starts with &quot;Do you&quot; gets a yes or no.</li><li>Ask about one thing at a time: the best part, the most frustrating part, or one change.</li><li>Keep them few. Typing takes people longer than ticking.</li></ul>
+        </details>
+        <details>
+          <summary>6. Order the survey</summary>
+          <ul><li>Put the question you most need answered first.</li><li>Move age, gender and anything personal to the last page, and ask whether you need it at all.</li><li>Read each question as someone who has never used the app. If it does not make sense to them, add a screening question first.</li><li>Make the scales look the same all the way through.</li></ul>
+        </details>
+        <details>
+          <summary>7. Peer review and pilot</summary>
+          <ul><li>Go through the rules one at a time and tick or cross each one on a teal note.</li><li>Start with one thing that works well, then give one thing to change.</li><li>Be specific. Point to the question and say what would make it better.</li><li>When you pilot it, watch where your tester pauses. That is usually where the wording is unclear.</li></ul>
+        </details>
+        <details>
+          <summary>8. Build it in JISC</summary>
+          <ul><li>Do the consent page first and make that question required.</li><li>Use the same question type and layout for every scale.</li><li>Preview it on a phone before you share anything.</li><li>Press Save my work, then hand in that file together with the link to your survey.</li></ul>
+        </details>
+        <details>
+          <summary>Stuck anywhere?</summary>
+          <ul><li>Read the brief at the top of the board again.</li><li>Look at the white example notes in the section you are on.</li><li>Check the six rules.</li><li>Too many ideas? Keep the best three or four.</li><li>Ask another group what they did, then ask your tutor.</li><li>Lost on the board? Press the percentage button to get back to 100%, or hold Space and drag to move around.</li></ul>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="running">
+    <div class="wrap">
+      <h2>Running it</h2>
+      <p class="sub">The full notes, including answers for stage 3, are in the README.</p>
+      <div class="cards">
+        <div class="card"><h3>Before the session</h3><p>Decide whether each group picks its own app or the class shares one. Put the link on your VLE, or upload <code>index.html</code> as a file.</p></div>
+        <div class="card"><h3>During the session</h3><p>Keep to the times on the board. Ask groups to read a question aloud, and send them to the Stuck box before you step in.</p></div>
+        <div class="card"><h3>After the session</h3><p>Each group builds its survey in JISC Online Surveys, then presses Save my work and hands in that file with the link to the survey.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="wrap">
+      <h2>A closer look</h2>
+      <p class="sub">The fix the questions stage, the whole board, and the phone layout.</p>
+      <div class="gallery">
+        <figure class="shot"><img src="assets/stage3.jpg" width="1600" height="900" loading="lazy" alt="Stage 3 on the board, with five orange poor questions and a green rewrite, beside the guide with its Stuck box open."><figcaption>Stage 3, with the Stuck box open.</figcaption></figure>
+        <figure class="shot"><img src="assets/overview.jpg" width="1600" height="900" loading="lazy" alt="The whole board zoomed out, showing the eight sections in three rows."><figcaption>The whole board, zoomed out.</figcaption></figure>
+        <figure class="shot"><img src="assets/phone.jpg" width="780" height="1600" loading="lazy" alt="The task on a phone, with the controls across the top and the guide panel open over the board."><figcaption>On a phone the guide opens over the board.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Plan a UX survey</span>
+    <div class="links">
+      <a class="btn primary" href="index.html">Open the task</a>
+      <a class="btn" href="https://github.com/martinsolent/survey-planning">Back to the repository</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

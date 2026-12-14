@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan a UX survey</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f4f4f1; color: #222; height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
+header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px; background: #fff; border-bottom: 1px solid #ddd; }
+button, .file { font: inherit; font-size: 14px; padding: 6px 10px; border: 1px solid #bbb; border-radius: 6px; background: #fff; color: #222; cursor: pointer; }
+.swatch { width: 32px; height: 32px; padding: 0; border-radius: 50%; }
+.swatch[aria-pressed="true"] { outline: 3px solid #222; outline-offset: 1px; }
+#board { flex: 1; position: relative; overflow: auto; touch-action: pan-x pan-y; --cell: 24px; background-color: #fff;
+  background-image: linear-gradient(to right, #cfdde8 1px, transparent 1px), linear-gradient(to bottom, #cfdde8 1px, transparent 1px);
+  background-size: var(--cell) var(--cell); background-attachment: local; }
+#canvas { position: absolute; z-index: 0; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+.section { position: absolute; z-index: 0; border: 3px solid #4a5a6a; border-radius: 10px; background: rgba(120,140,160,.07); }
+.section .bar { border-radius: 6px 6px 0 0; gap: 6px; }
+.section input { flex: 0 1 auto; min-width: 0; max-width: 70%; border: 0; background: transparent; font: inherit; font-weight: 600; color: #222; padding: 4px; cursor: text; }
+.grip { position: absolute; right: 0; bottom: 0; width: 32px; height: 32px; cursor: nwse-resize; touch-action: none; background: linear-gradient(135deg, transparent 50%, #4a5a6a 50%); border-radius: 0 0 6px 0; }
+.note { z-index: 1; position: absolute; width: 200px; box-shadow: 0 4px 10px rgba(0,0,0,.18); display: flex; flex-direction: column; }
+.bar { display: flex; justify-content: space-between; align-items: center; padding: 2px 4px; cursor: grab; touch-action: none; user-select: none; background: rgba(0,0,0,.08); min-height: 34px; }
+.bar:active { cursor: grabbing; }
+.bar button { border: 0; background: transparent; padding: 4px 8px; }
+textarea { border: 0; background: transparent; resize: vertical; min-height: 150px; padding: 10px; font: inherit; color: #222; width: 100%; }
+dialog { border: 1px solid #bbb; border-radius: 10px; padding: 16px; max-width: 300px; }
+dialog::backdrop { background: rgba(0,0,0,.35); }
+.choices { display: flex; gap: 8px; justify-content: flex-end; }
+.note.text { box-shadow: none; border: 1px dashed #8a9aaa; }
+.text .bar { justify-content: flex-end; background: rgba(120,140,160,.12); }
+.text .bar::before { content: '✥'; margin-right: auto; padding-left: 6px; }
+.text textarea { resize: none; min-height: 0; line-height: 1.4; }
+.text .grip { width: 22px; height: 22px; opacity: .6; border-radius: 0; }
+.note.image { background: #fff; }
+.image .bar { justify-content: flex-end; }
+.image .bar::before { content: '✥'; margin-right: auto; padding-left: 6px; }
+.image img { display: block; width: 100%; pointer-events: none; }
+.image .grip { width: 24px; height: 24px; }
+.file { position: relative; overflow: hidden; }
+.file input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 100px; }
+.file:focus-within { outline: 2px solid #222; }
+.locked.text, .locked.image { border-color: transparent; box-shadow: none; }
+.locked.text .bar, .locked.image .bar { visibility: hidden; }
+.locked.section .bar { cursor: default; }
+html.dark body { background: #14181c; color: #e6e9ec; }
+html.dark header { background: #1d2329; border-color: #333b43; }
+html.dark button, html.dark .file { background: #262d34; color: #e6e9ec; border-color: #4a545e; }
+html.dark .swatch { border-color: #4a545e; }
+html.dark .swatch[aria-pressed="true"] { outline-color: #e6e9ec; }
+html.dark #board { background-color: #1a1f24; background-image: linear-gradient(to right, #2c353d 1px, transparent 1px), linear-gradient(to bottom, #2c353d 1px, transparent 1px); }
+html.dark .section { border-color: #7d8d9c; background: rgba(160,180,200,.07); }
+html.dark .section .bar { background: rgba(255,255,255,.1); }
+html.dark .section input, html.dark .section .bar { color: #e6e9ec; }
+html.dark .grip { background: linear-gradient(135deg, transparent 50%, #7d8d9c 50%); }
+html.dark .note.text { background: #20272d !important; border-color: #5d6b78; }
+html.dark .note.text textarea, html.dark .note.text .bar { color: #e6e9ec; background-color: transparent; }
+html.dark .note.image { background: #20272d; }
+html.dark .bar button { background: transparent; border: 0; }
+html.dark .note .bar button { color: #222; }
+html.dark .section .bar button { color: #e6e9ec; }
+html.dark .note.text .bar button, html.dark .note.image .bar button { color: #e6e9ec; }
+html.dark dialog { background: #1d2329; color: #e6e9ec; border-color: #4a545e; }
+.section.target { outline: 3px dashed #2f7fd1; outline-offset: 2px; }
+.brand { display: flex; align-items: center; gap: 8px; margin-right: 8px; font-size: 18px; font-weight: 700; white-space: nowrap; }
+.brand i { width: 22px; height: 22px; background: #fff3a3; border: 1px solid #c9b84a; border-radius: 3px; box-shadow: 2px 2px 0 rgba(0,0,0,.18); transform: rotate(-6deg); }
+.group { display: contents; }
+.label { display: none; }
+#swatches { display: flex; gap: 8px; }
+.zoom { display: flex; gap: 4px; }
+html.side body { flex-direction: row; }
+html.side header { flex-direction: column; flex-wrap: nowrap; align-items: stretch; flex: none; width: 220px; overflow-y: auto; gap: 16px; padding: 14px; border-bottom: 0; border-right: 1px solid #ddd; }
+html.side .brand { margin: 0; }
+html.side .group { display: flex; flex-direction: column; gap: 6px; }
+html.side .label { display: block; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #6b7480; }
+html.side header button, html.side header .file { width: 100%; text-align: left; }
+html.side #swatches { flex-wrap: wrap; }
+html.side header .swatch { width: 32px; padding: 0; }
+html.side .zoom button { flex: 1; width: auto; text-align: center; }
+html.dark.side header { border-color: #333b43; }
+html.dark .label { color: #8d99a6; }
+#guides { position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; }
+.guide { position: absolute; background: #e0407a; }
+.guide.gap { background: #2f7fd1; }
+.gaplabel { position: absolute; transform: translate(-50%, -130%); font: 600 11px system-ui, sans-serif; color: #fff; background: #2f7fd1; padding: 0 4px; border-radius: 3px; white-space: nowrap; }
+#sizer { position: absolute; left: 0; top: 0; width: 3000px; height: 2000px; pointer-events: none; visibility: hidden; }
+#board.pan, #board.pan * { cursor: grab !important; }
+#board.panning, #board.panning * { cursor: grabbing !important; }
+#board.pan textarea, #board.pan input { user-select: none; }
+#board.nogrid, html.dark #board.nogrid { background-image: none; }
+.bar button:disabled { opacity: .35; cursor: default; }
+.fs { font-weight: 700; }
+.section.filled .bar { background: rgba(0,0,0,.08); }
+html.dark .section.filled .bar { background: rgba(0,0,0,.08); }
+.section.filled .bar, .section.filled input, .section.filled .bar button, html.dark .section.filled .bar button { color: #1f2328 !important; }
+.hint { display: none; margin: 0; font-size: 12px; line-height: 1.4; color: #6b7480; }
+.hint kbd { font: inherit; border: 1px solid #bbb; border-radius: 4px; padding: 0 4px; }
+html.side .hint { display: block; }
+html.dark .hint { color: #8d99a6; }
+html.dark .hint kbd { border-color: #4a545e; }
+
+#guide { position: fixed; right: 0; bottom: 0; top: 0; width: var(--guide-w); z-index: 20; display: none; flex-direction: column; background: #fff; color: #222; border-left: 1px solid #ccc; box-shadow: -4px 0 14px rgba(0,0,0,.08); }
+html.guide-open #guide { display: flex; }
+html { --guide-w: 340px; }
+html.guide-open #board { margin-right: var(--guide-w); }
+#guide .gh { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; border-bottom: 1px solid #ddd; }
+#guide h2 { margin: 0; font-size: 18px; }
+#guide .gb { overflow-y: auto; padding: 12px 14px 24px; flex: 1; }
+#guide p { margin: 0 0 10px; font-size: 14px; line-height: 1.45; }
+#guide .progress { font-size: 13px; font-weight: 600; color: #4a5a6a; margin: 0 0 10px; }
+#guide ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+#guide li.step { border: 1px solid #d5dbe1; border-radius: 8px; padding: 10px; background: #fafbfc; }
+#guide li.step.done { background: #eef7ee; border-color: #b9d9b9; }
+#guide .top { display: flex; gap: 8px; align-items: flex-start; }
+#guide .top input { width: 20px; height: 20px; margin: 1px 0 0; flex: none; }
+#guide .top label { font-weight: 600; font-size: 15px; line-height: 1.3; cursor: pointer; }
+#guide .top .time { font-weight: 400; color: #6b7480; font-size: 13px; white-space: nowrap; }
+#guide .task { margin: 6px 0 8px 28px; }
+#guide .acts { margin-left: 28px; display: flex; gap: 6px; flex-wrap: wrap; align-items: flex-start; }
+#guide .acts button { font-size: 13px; padding: 4px 8px; }
+#guide details { margin: 8px 0 0 28px; font-size: 14px; }
+#guide details summary { cursor: pointer; font-weight: 600; color: #2f6fb3; }
+#guide details ul { margin: 6px 0 0; padding-left: 18px; }
+#guide details li { margin-bottom: 5px; line-height: 1.4; }
+#guide .general { margin-top: 16px; border-top: 2px solid #d5dbe1; padding-top: 12px; }
+#guide .general h3 { margin: 0 0 6px; font-size: 16px; }
+#guide .general ul { margin: 0; padding-left: 18px; font-size: 14px; }
+#guide .general li { margin-bottom: 5px; line-height: 1.4; }
+#guide button:focus-visible, #guide summary:focus-visible, #guide input:focus-visible, #guideBtn:focus-visible { outline: 3px solid #2f7fd1; outline-offset: 2px; }
+html.dark #guide { background: #1d2329; color: #e6e9ec; border-color: #3a444d; }
+html.dark #guide .gh { border-color: #333b43; }
+html.dark #guide .progress, html.dark #guide .top .time { color: #9aa7b3; }
+html.dark #guide li.step { background: #232b32; border-color: #3a444d; }
+html.dark #guide li.step.done { background: #1f2f22; border-color: #3d6a43; }
+html.dark #guide details summary { color: #7db4f0; }
+html.dark #guide .general { border-color: #3a444d; }
+html.dark #guide button { background: #2a323a; color: #e6e9ec; border-color: #4a545e; }
+@media (max-width: 700px) { html { --guide-w: min(340px, 92vw); } html.guide-open #board { margin-right: 0; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><i aria-hidden="true"></i>Sticky Notes</div>
+  <div class="group"><span class="label">Help</span>
+    <button id="guideBtn" aria-controls="guide" aria-expanded="false">Guide</button>
+  </div>
+  <div class="group"><span class="label">Colour</span>
+    <div id="swatches" role="group" aria-label="Note colour"></div>
+  </div>
+  <div class="group"><span class="label">Add</span>
+    <button id="add">Add note</button>
+    <button id="addText">Add text</button>
+    <label class="file">Add image<input type="file" id="picture" accept="image/*"></label>
+    <button id="addSection">Add section</button>
+  </div>
+  <div class="group"><span class="label">Board</span>
+    <button id="activity">Save activity</button>
+    <button id="export">Export</button>
+    <button id="import">Import</button>
+    <button id="clear">Clear all</button>
+  </div>
+  <div class="group"><span class="label">View</span>
+    <div class="zoom">
+      <button id="out" aria-label="Zoom out">−</button>
+      <button id="reset" title="Reset zoom">100%</button>
+      <button id="in" aria-label="Zoom in">+</button>
+    </div>
+    <button id="grid" aria-pressed="true" title="Show or hide the graph paper grid. Snapping to the grid only happens while it is showing">Grid: On</button>
+    <button id="snap" aria-pressed="true" title="Snap to the grid, to other items and to equal spacing. Hold Alt while dragging to turn it off for one move">Snap: On</button>
+    <button id="theme" aria-label="Switch between light and dark mode">🌙 Dark</button>
+    <button id="layout" title="Auto picks a side panel on large screens with a mouse, and a top bar on phones and tablets">Layout: Auto</button>
+    <p class="hint">Hold <kbd>Space</kbd> and drag to pan around the board.</p>
+  </div>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+</header>
+<main id="board" aria-label="Notes board"><div id="sizer"></div><div id="canvas"></div></main>
+<aside id="guide" aria-label="Activity guide"><div class="gh"><h2 id="guideTitle">Guide</h2><button id="guideClose" aria-label="Close the guide">Close</button></div><div class="gb" id="guideBody"></div></aside>
+<script type="application/json" id="guide-data">{"title": "Guide", "intro": "Work down the list in order. Tick a stage when your group has finished it. Press Go to stage to jump to it on the board, and open Stuck? under a stage if you need a hand.", "steps": [{"title": "Aim and audience", "time": "10 min", "section": 0, "task": "Write down the app, what you want to find out, and who you will ask.", "stuck": ["Pick an app everyone in the group has used, or one the class already uses.", "Finish this sentence: We want to find out how people feel about ___ when they ___.", "Think about two kinds of people: those who use the app now, and those who tried it and stopped.", "Keep the aim small. One app and one thing about it is plenty."]}, {"title": "Consent and introduction", "time": "10 min", "section": 1, "task": "Draft a short introduction and one consent question.", "stuck": ["Imagine you are the person being asked. What would you want to know before saying yes?", "Cover who you are, how long it takes, that taking part is voluntary, what happens to the answers, and who to contact.", "Say people can stop at any time.", "Keep the consent question to a plain Yes or No."]}, {"title": "Fix the questions", "time": "15 min", "section": 2, "task": "Find the rule each orange question breaks, then write a better version beside it.", "stuck": ["Check each question against the six rules at the top of the board, one rule at a time.", "If a question has \"and\" in it, it may be two questions.", "If it asks people to agree or disagree, turn it into a question, such as: How easy was it to find your settings?", "If the answers are only numbers, or only the two ends have words, put a word on every option.", "A \"not\" in the question makes it hard to answer. Say it the positive way round."]}, {"title": "Main questions", "time": "20 min", "section": 3, "task": "Each person writes three or four closed questions, with at least five options on every scale.", "stuck": ["Start from one thing people do in the app, such as finding something or finishing a task, and ask how easy it was.", "Copy the pattern of the example scale: five words running from one end to the other, with a middle point.", "Keep \"Not applicable\" on its own, apart from the scale.", "Not sure it is one idea? Try answering it yourself. If you hesitate between two answers, split it in two."]}, {"title": "Open questions", "time": "10 min", "section": 4, "task": "Write two or three questions that people answer in their own words.", "stuck": ["Each one has to be a question. \"Any comments?\" is not.", "Start with What, Which or How. A question that starts with \"Do you\" gets a yes or no.", "Ask about one thing at a time: the best part, the most frustrating part, or one change.", "Keep them few. Typing takes people longer than ticking."]}, {"title": "Order the survey", "time": "10 min", "section": 5, "task": "Put your notes in the order people will see them.", "stuck": ["Put the question you most need answered first.", "Move age, gender and anything personal to the last page, and ask whether you need it at all.", "Read each question as someone who has never used the app. If it does not make sense to them, add a screening question first.", "Make the scales look the same all the way through."]}, {"title": "Peer review and pilot", "time": "15 min", "section": 6, "task": "Check another group's survey against the rules, then revise your own.", "stuck": ["Go through the rules one at a time and tick or cross each one on a teal note.", "Start with one thing that works well, then give one thing to change.", "Be specific. Point to the question and say what would make it better.", "When you pilot it, watch where your tester pauses. That is usually where the wording is unclear."]}, {"title": "Build it in JISC", "time": "", "section": 7, "task": "Type the final survey into JISC Online Surveys and hand in your work.", "stuck": ["Do the consent page first and make that question required.", "Use the same question type and layout for every scale.", "Preview it on a phone before you share anything.", "Press Save my work, then hand in that file together with the link to your survey."]}], "general": {"title": "Stuck anywhere?", "items": ["Read the brief at the top of the board again.", "Look at the white example notes in the section you are on.", "Check the six rules.", "Too many ideas? Keep the best three or four.", "Ask another group what they did, then ask your tutor.", "Lost on the board? Press the percentage button to get back to 100%, or hold Space and drag to move around."]}}</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const data = JSON.parse(document.getElementById('guide-data').textContent);
+  const root = document.documentElement, panel = document.getElementById('guide');
+  const btn = document.getElementById('guideBtn'), header = document.querySelector('header');
+  const body = document.getElementById('guideBody');
+  const sid = (typeof starter !== 'undefined' && starter && starter.id) || 'plain';
+  const DONE = 'sticky-notes-guide-done-' + sid, OPEN = 'sticky-notes-guide-open';
+  let done = [];
+  try { done = JSON.parse(localStorage.getItem(DONE)) || []; } catch {}
+  const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); kids.forEach(k => e.append(k)); return e; };
+
+  document.getElementById('guideTitle').textContent = data.title;
+  body.append(el('p', { textContent: data.intro }));
+  const progress = el('p', { className: 'progress', id: 'guideProgress' });
+  progress.setAttribute('aria-live', 'polite');
+  body.append(progress);
+  const list = el('ol');
+  const items = data.steps.map((s, i) => {
+    const li = el('li', { className: 'step' });
+    const box = el('input', { type: 'checkbox', id: 'gs' + i, checked: done.includes(i) });
+    const label = el('label', { htmlFor: 'gs' + i }, (i + 1) + '. ' + s.title);
+    if (s.time) label.append(' ', el('span', { className: 'time', textContent: '(' + s.time + ')' }));
+    li.append(el('div', { className: 'top' }, box, label), el('p', { className: 'task', textContent: s.task }));
+    const go = el('button', { type: 'button', textContent: 'Go to stage' });
+    go.onclick = () => {
+      const z = sections[s.section]; if (!z) return;
+      const board = document.getElementById('board');
+      board.scrollTo({ left: Math.max(0, z.x * scale - 24), top: Math.max(0, z.y * scale - 24), behavior: 'smooth' });
+    };
+    li.append(el('div', { className: 'acts' }, go));
+    const d = el('details', {}, el('summary', { textContent: 'Stuck?' }), el('ul', {}, ...s.stuck.map(t => el('li', { textContent: t }))));
+    li.append(d);
+    box.onchange = () => {
+      done = box.checked ? [...new Set([...done, i])] : done.filter(n => n !== i);
+      try { localStorage.setItem(DONE, JSON.stringify(done)); } catch {}
+      show();
+    };
+    list.append(li);
+    return { li, box };
+  });
+  body.append(list);
+  body.append(el('div', { className: 'general' }, el('h3', { textContent: data.general.title }), el('ul', {}, ...data.general.items.map(t => el('li', { textContent: t })))));
+  function show() {
+    items.forEach((it, i) => { it.li.classList.toggle('done', done.includes(i)); });
+    progress.textContent = done.length + ' of ' + data.steps.length + ' stages done';
+  }
+  show();
+
+  function place() { panel.style.top = root.classList.contains('side') ? '0' : header.offsetHeight + 'px'; }
+  new ResizeObserver(place).observe(header);
+  new MutationObserver(place).observe(root, { attributes: true, attributeFilter: ['class'] });
+  place();
+
+  function setOpen(open, remember = true) {
+    root.classList.toggle('guide-open', open);
+    btn.setAttribute('aria-expanded', open);
+    btn.textContent = open ? 'Hide guide' : 'Guide';
+    if (remember) try { localStorage.setItem(OPEN, open ? 'yes' : 'no'); } catch {}
+  }
+  let saved = null;
+  try { saved = localStorage.getItem(OPEN); } catch {}
+  setOpen(saved ? saved === 'yes' : innerWidth >= 900, false);
+  btn.onclick = () => setOpen(!root.classList.contains('guide-open'));
+  document.getElementById('guideClose').onclick = () => { setOpen(false); btn.focus(); };
+  panel.addEventListener('keydown', e => { if (e.key === 'Escape') { setOpen(false); btn.focus(); } });
+});
+</script>
+<script type="application/json" id="starter">{"id": "surveyplan1", "notes": [{"x": 0, "y": 0, "w": 700, "h": 114, "text": "Plan a UX survey", "kind": "text", "size": 40, "colour": "#ffffff", "locked": true}, {"x": 0, "y": 130, "w": 700, "h": 218, "text": "You are going to plan a survey about an app: what people think of using it, or what they thought when they used it. Work through the sections from left to right, one at a time. About 90 minutes in all, in groups of three or four.\n\nThe notes already on the board are prompts and examples. Change them, replace them or add your own. At the end you will type your survey into JISC Online Surveys. Ask your tutor to look at it before you send the link to anyone.", "kind": "text", "size": 16, "colour": "#ffffff", "locked": true}, {"x": 760, "y": 0, "w": 560, "h": 357, "text": "Six rules for survey questions\n\n1. Write questions, not statements. Ask \"How happy are you?\" rather than \"I am happy\".\n2. Label every answer option in words. Not numbers on their own, and not just the two ends of a scale.\n3. One idea per question. Split \"How happy and engaged are you?\" into two.\n4. Keep the language positive and simple. No negative or reverse-worded questions.\n5. Give at least five options on a scale.\n6. Space the options evenly. Keep \"Not applicable\" apart from the main scale.", "kind": "text", "size": 16, "colour": "#ffffff", "locked": true}, {"x": 1360, "y": 0, "w": 560, "h": 311, "text": "Also\n\n- Ask the important questions first.\n- Make sure every question applies to everyone.\n- Use several related questions as a scale, rather than one single question.\n- Keep the layout the same all the way through.\n- Put sensitive questions, such as age or gender, last.\n\nSource: Imperial College London (2018), Best practice in questionnaire design.", "kind": "text", "size": 16, "colour": "#ffffff", "locked": true}, {"x": 20, "y": 483, "w": 640, "h": 102, "text": "Agree what you want to learn and who you will ask. Keep it to one app. Write a sentence on each yellow note.", "kind": "text", "size": 16, "colour": "#ffffff", "locked": true}, {"x": 20, "y": 605, "text": "The app we are asking about:\n\n", "colour": "#fff3a3"}, {"x": 240, "y": 605, "text": "What we want to find out:\n\n", "colour": "#fff3a3"}, {"x": 460, "y": 605, "text": "Who we will ask:\n(people who use it, have used it, or both?)\n", "colour": "#fff3a3"}, {"x": 20, "y": 820, "text": "Why it matters to the people who design the app:\n", "colour": "#fff3a3"}, {"x": 240, "y": 820, "text": "Example aim:\nFind out how easy students find it to book a study room in the library app.", "colour": "#ffffff"}, {"x": 740, "y": 483, "w": 640, "h": 125, "text": "Your survey opens with a short introduction and one consent question. Draft both here. In JISC, make the consent question required and send anyone who says No to the end of the survey.", "kind": "text", "size": 16, "colour": "#ffffff", "locked": true}, {"x": 740, "y": 628, "text": "Who we are, why we are asking and how long it takes\n", "colour": "#bfe3ff"}, {"x": 960, "y": 628, "text": "Taking part is voluntary. How can someone stop or withdraw?\n", "colour": "#bfe3ff"}, {"x": 1180, "y": 628, "text": "What we collect, who sees it and how long we keep it. Is it anonymous?\n", "colour": "#bfe3ff"}, {"x": 740, "y": 843, "text": "Who to contact with questions\n", "colour": "#bfe3ff"}, {"x": 960, "y": 843, "text": "Consent question: wording and answer options\n", "colour": "#bfe3ff"}, {"x": 1180, "y": 843, "text": "Example\nDo you agree to take part in this survey?\nYes\nNo", "colour": "#ffffff"}, {"x": 1460, "y": 483, "w": 640, "h": 102, "text": "Each orange question breaks at least one of the six rules. Say which rule, then write a better version on a new note beside it.", "kind": "text", "size": 16, "colour": "#ffffff", "locked": true}, {"x": 1460, "y": 605, "text": "The app is easy to use.\n\nAgree / Disagree", "colour": "#ffd3a1"}, {"x": 1680, "y": 605, "text": "How easy and fast was it to find your account settings?", "colour": "#ffd3a1"}, {"x": 1900, "y": 605, "text": "Was the menu not hard to find?\n\nYes / No", "colour": "#ffd3a1"}, {"x": 1460, "y": 820, "text": "How easy was the app to use?\n1   2   3   4   5\n(1 is very hard, 5 is very easy)", "colour": "#ffd3a1"}, {"x": 1680, "y": 820, "text": "How was the app?\n\nBad\nOk\nGood", "colour": "#ffd3a1"}, {"x": 20, "y": 1204, "w": 640, "h": 125, "text": "Each person writes three or four closed questions, one idea each. Every question needs at least five answer options, all labelled in words. Keep \"Not applicable\" on its own, away from the scale.", "kind": "text", "size": 16, "colour": "#ffffff", "locked": true}, {"x": 20, "y": 1349, "text": "Topic: finding things\n\nQuestion:\n\nOptions:", "colour": "#c8f0b8"}, {"x": 240, "y": 1349, "text": "Topic: completing a task\n\nQuestion:\n\nOptions:", "colour": "#c8f0b8"}, {"x": 460, "y": 1349, "text": "Topic: trust\n\nQuestion:\n\nOptions:", "colour": "#c8f0b8"}, {"x": 20, "y": 1564, "text": "Topic: recommending the app\n\nQuestion:\n\nOptions:", "colour": "#c8f0b8"}, {"x": 240, "y": 1564, "text": "Example scale\nVery hard\nHard\nNeither easy nor hard\nEasy\nVery easy", "colour": "#ffffff"}, {"x": 460, "y": 1564, "text": "Not applicable\n\nKeep this as a separate option, away from the scale.", "colour": "#ffffff"}, {"x": 740, "y": 1204, "w": 640, "h": 125, "text": "Write two or three open questions. Use these as a starting point, then write your own about your app. Each one must be a real question and ask about one thing only.", "kind": "text", "size": 16, "colour": "#ffffff", "locked": true}, {"x": 740, "y": 1349, "text": "What did you like most about the app?", "colour": "#ffc2d6"}, {"x": 960, "y": 1349, "text": "What was the most frustrating part of using the app?", "colour": "#ffc2d6"}, {"x": 1180, "y": 1349, "text": "What one change would make the app better for you?", "colour": "#ffc2d6"}, {"x": 740, "y": 1564, "text": "Weak example\nAny comments?\n\nRewrite it as a question.", "colour": "#ffffff"}, {"x": 1460, "y": 1204, "w": 640, "h": 148, "text": "Drag your question notes from sections 3 to 5 in beside the page they belong on. Important questions go first, personal ones last. If a question does not apply to everyone, add a screening question before it, such as: Have you used the app in the last month?", "kind": "text", "size": 16, "colour": "#ffffff", "locked": true}, {"x": 1460, "y": 1372, "text": "Page 1\nIntroduction and consent", "colour": "#ddccff"}, {"x": 1680, "y": 1372, "text": "Page 2\nScreening question, if you need one", "colour": "#ddccff"}, {"x": 1900, "y": 1372, "text": "Page 3\nMain questions, most important first", "colour": "#ddccff"}, {"x": 1460, "y": 1587, "text": "Page 4\nOpen questions", "colour": "#ddccff"}, {"x": 1680, "y": 1587, "text": "Last page\nAbout you, if you need it at all, then thank you", "colour": "#ddccff"}, {"x": 20, "y": 2148, "w": 640, "h": 148, "text": "Swap boards with another group. Use the teal notes to check their survey against the rules, and leave one thing that works and one thing to change. Then swap back and revise. Finally, ask one person outside the group to try it on their phone.", "kind": "text", "size": 16, "colour": "#ffffff", "locked": true}, {"x": 20, "y": 2316, "text": "Rules check 1 to 3\nQuestions, not statements:\nEvery option labelled:\nOne idea per question:", "colour": "#b2ece3"}, {"x": 240, "y": 2316, "text": "Rules check 4 to 6\nPositive, simple words:\nAt least five options:\n\"Not applicable\" apart:", "colour": "#b2ece3"}, {"x": 460, "y": 2316, "text": "Order check\nImportant first?\nSensitive last?\nApplies to everyone?", "colour": "#b2ece3"}, {"x": 20, "y": 2531, "text": "What works well:\n", "colour": "#b2ece3"}, {"x": 240, "y": 2531, "text": "One thing to change:\n", "colour": "#b2ece3"}, {"x": 460, "y": 2531, "text": "Pilot\nTried by:\nTime taken:\nWhat confused them:", "colour": "#b2ece3"}, {"x": 740, "y": 2148, "w": 640, "h": 102, "text": "Put your final notes into JISC Online Surveys, one question per note. Press Save my work and hand that file in with the link to your survey.", "kind": "text", "size": 16, "colour": "#ffffff", "locked": true}, {"x": 740, "y": 2270, "text": "Scale question\nUse a single choice question. Put a word on every option.", "colour": "#ffffff"}, {"x": 960, "y": 2270, "text": "Open question\nUse a free text question. One question per box.", "colour": "#ffffff"}, {"x": 1180, "y": 2270, "text": "Consent\nA required Yes / No question on the first page. Anyone who says No goes to the end.", "colour": "#ffffff"}, {"x": 740, "y": 2485, "text": "Before you share the link\nPreview it on a phone and on a computer.", "colour": "#ffffff"}], "sections": [{"x": 0, "y": 427, "w": 680, "h": 628, "title": "1. Aim and audience (10 min)", "locked": true}, {"x": 720, "y": 427, "w": 680, "h": 651, "title": "2. Consent and introduction (10 min)", "locked": true}, {"x": 1440, "y": 427, "w": 680, "h": 628, "title": "3. Fix the questions (15 min)", "locked": true}, {"x": 0, "y": 1148, "w": 680, "h": 651, "title": "4. Main questions (20 min)", "locked": true}, {"x": 720, "y": 1148, "w": 680, "h": 651, "title": "5. Open questions (10 min)", "locked": true}, {"x": 1440, "y": 1148, "w": 680, "h": 874, "title": "6. Order the survey (10 min)", "locked": true}, {"x": 0, "y": 2092, "w": 680, "h": 674, "title": "7. Peer review and pilot (15 min)", "locked": true}, {"x": 720, "y": 2092, "w": 680, "h": 628, "title": "8. Build it in JISC", "locked": true}]}</script>
+<dialog id="dialog" aria-labelledby="question">
+  <p id="question"></p>
+  <div class="choices"><button type="button" value="no">Cancel</button><button type="button" value="yes">OK</button></div>
+</dialog>
+<script>
+// Clean copy of the page, taken before anything is drawn, used to build activity files
+const pristine = document.documentElement.cloneNode(true);
+const starter = JSON.parse(document.getElementById('starter').textContent);
+// In-page confirmation: native confirm() is blocked in some previews
+function ask(message) {
+  const d = document.getElementById('dialog');
+  document.getElementById('question').textContent = message;
+  d.returnValue = 'no';
+  d.querySelectorAll('button').forEach(b => b.onclick = () => d.close(b.value));
+  d.showModal();
+  return new Promise(done => d.addEventListener('close', () => done(d.returnValue === 'yes'), { once: true }));
+}
+const colours = { Yellow:'#fff3a3', Pink:'#ffc2d6', Blue:'#bfe3ff', Green:'#c8f0b8', Orange:'#ffd3a1', Purple:'#ddccff', Teal:'#b2ece3', White:'#ffffff' };
+const KEY = 'sticky-notes-v1' + (starter ? '-' + starter.id : '');
+const board = document.getElementById('board');
+const canvas = document.getElementById('canvas');
+const sizer = document.getElementById('sizer');
+const SIZES = [12, 14, 16, 20, 24, 32, 40, 48, 64, 80];
+let colour = colours.Yellow, notes = [], sections = [], scale = 1;
+const SKEY = 'sticky-notes-sections-v1' + (starter ? '-' + starter.id : '');
+
+try { notes = clean(JSON.parse(localStorage.getItem(KEY)) || starter?.notes || []); } catch { notes = clean(starter?.notes || []); }
+try { sections = cleanSections(JSON.parse(localStorage.getItem(SKEY)) || starter?.sections || []); } catch { sections = cleanSections(starter?.sections || []); }
+
+function cleanSections(list) {
+  return list.map(z => ({
+    x: Math.max(0, Number(z.x) || 0),
+    y: Math.max(0, Number(z.y) || 0),
+    w: Math.max(240, Number(z.w) || 480),
+    h: Math.max(160, Number(z.h) || 360),
+    title: String(z.title || ''),
+    ...(Object.values(colours).includes(z.fill) && { fill: z.fill }),
+    ...(z.locked && { locked: true })
+  }));
+}
+
+function clean(list) {
+  return list.map(n => ({
+    x: Math.max(0, Number(n.x) || 0),
+    y: Math.max(0, Number(n.y) || 0),
+    text: String(n.text || ''),
+    ...(n.locked && { locked: true }),
+    colour: Object.values(colours).includes(n.colour) ? n.colour : colours.Yellow,
+    ...(n.kind === 'text' && { kind: 'text', w: Math.max(160, Number(n.w) || 320), h: Math.max(60, Number(n.h) || 110), size: SIZES.includes(Number(n.size)) ? Number(n.size) : 16 }),
+    ...(n.kind === 'image' && String(n.src).startsWith('data:image/') && { kind: 'image', src: String(n.src), w: Math.max(80, Number(n.w) || 320), ratio: Number(n.ratio) || 1 })
+  }));
+}
+let full = false;
+const skipEl = (k, v) => k === 'el' ? undefined : v;
+// Keep plenty of empty space beyond the items so there is always somewhere to pan to
+function updateSize() {
+  let mx = 0, my = 0;
+  for (const o of [...notes, ...sections]) {
+    mx = Math.max(mx, o.x + (o.el ? o.el.offsetWidth : 240));
+    my = Math.max(my, o.y + (o.el ? o.el.offsetHeight : 200));
+  }
+  sizer.style.width = Math.max(3000, mx + 1500) * scale + 'px';
+  sizer.style.height = Math.max(2000, my + 1000) * scale + 'px';
+}
+function save() {
+  updateSize();
+  try {
+    localStorage.setItem(KEY, JSON.stringify(notes, skipEl));
+    localStorage.setItem(SKEY, JSON.stringify(sections, skipEl));
+    full = false;
+  } catch {
+    if (!full && !document.getElementById('dialog').open) {
+      full = true;
+      ask('This board could not be saved in the browser. It may be full. Use Export to keep a copy.');
+    }
+  }
+}
+
+function button(label, name, fn) {
+  const b = document.createElement('button');
+  b.textContent = label; b.title = name; b.setAttribute('aria-label', name); b.onclick = fn;
+  return b;
+}
+
+// ---- Snapping: grid, alignment with other items, and spacing ----
+const CELL = 24, NEAR = 6;
+let snapOn = true, altHeld = false;
+try { snapOn = localStorage.getItem('sticky-notes-snap') !== 'off'; } catch {}
+addEventListener('keydown', e => { if (e.key === 'Alt') altHeld = true; });
+addEventListener('keyup', e => { if (e.key === 'Alt') altHeld = false; });
+addEventListener('blur', () => altHeld = false);
+const snapping = () => snapOn && !altHeld;
+let gridOn = true;
+try { gridOn = localStorage.getItem('sticky-notes-grid') !== 'off'; } catch {}
+const toGrid = v => snapping() && gridOn ? Math.round(v / CELL) * CELL : v;
+
+const guideLayer = document.createElement('div');
+guideLayer.id = 'guides';
+function showGuides(list) {
+  guideLayer.replaceChildren();
+  const px = 1.5 / scale;
+  list.forEach(g => {
+    const line = document.createElement('div');
+    line.className = 'guide' + (g.label ? ' gap' : '');
+    Object.assign(line.style, g.t === 'v'
+      ? { left: g.x - px / 2 + 'px', top: g.a + 'px', width: px + 'px', height: g.b - g.a + 'px' }
+      : { left: g.a + 'px', top: g.y - px / 2 + 'px', width: g.b - g.a + 'px', height: px + 'px' });
+    guideLayer.append(line);
+    if (g.label) {
+      const tag = document.createElement('div');
+      tag.className = 'gaplabel'; tag.textContent = g.label;
+      tag.style.fontSize = 11 / scale + 'px';
+      tag.style.left = (g.t === 'v' ? g.x : (g.a + g.b) / 2) + 'px';
+      tag.style.top = (g.t === 'v' ? (g.a + g.b) / 2 : g.y) + 'px';
+      guideLayer.append(tag);
+    }
+  });
+}
+
+// Returns the snapped [x, y] for an item being moved. skip lists items that travel with it.
+function snap(item, x, y, skip = []) {
+  if (!snapping()) { showGuides([]); return [x, y]; }
+  const w = item.el.offsetWidth, h = item.el.offsetHeight, near = NEAR / scale;
+  const others = [...notes, ...sections].filter(o => o !== item && !skip.includes(o) && o.el)
+    .map(o => ({ x: o.x, y: o.y, w: o.el.offsetWidth, h: o.el.offsetHeight }));
+  const overlapY = (o, yy) => o.y < yy + h && o.y + o.h > yy;
+  const overlapX = (o, xx) => o.x < xx + w && o.x + o.w > xx;
+  // Gaps already used between other items count as spacing worth repeating
+  const gapsX = new Set([CELL]), gapsY = new Set([CELL]);
+  for (const a of others) for (const b of others) {
+    if (a === b) continue;
+    if (a.y < b.y + b.h && a.y + a.h > b.y) { const g = b.x - (a.x + a.w); if (g > 0 && g < 400) gapsX.add(Math.round(g)); }
+    if (a.x < b.x + b.w && a.x + a.w > b.x) { const g = b.y - (a.y + a.h); if (g > 0 && g < 400) gapsY.add(Math.round(g)); }
+  }
+  const pick = (cands, v) => cands.filter(c => Math.abs(c.pos - v) <= near).sort((a, b) => Math.abs(a.pos - v) - Math.abs(b.pos - v))[0];
+
+  const cx = [], cy = [];
+  for (const o of others) {
+    for (const oe of [o.x, o.x + o.w / 2, o.x + o.w]) for (const off of [0, w / 2, w]) cx.push({ pos: oe - off });
+    for (const oe of [o.y, o.y + o.h / 2, o.y + o.h]) for (const off of [0, h / 2, h]) cy.push({ pos: oe - off });
+  }
+  for (const o of others) {
+    if (overlapY(o, y)) for (const g of gapsX) { cx.push({ pos: o.x + o.w + g }); cx.push({ pos: o.x - g - w }); }
+    if (overlapX(o, x)) for (const g of gapsY) { cy.push({ pos: o.y + o.h + g }); cy.push({ pos: o.y - g - h }); }
+  }
+  // Centred between two neighbours, so both gaps are equal
+  for (const a of others) for (const b of others) {
+    if (overlapY(a, y) && overlapY(b, y) && a.x + a.w < b.x && b.x - (a.x + a.w) > w) cx.push({ pos: a.x + a.w + (b.x - a.x - a.w - w) / 2 });
+    if (overlapX(a, x) && overlapX(b, x) && a.y + a.h < b.y && b.y - (a.y + a.h) > h) cy.push({ pos: a.y + a.h + (b.y - a.y - a.h - h) / 2 });
+  }
+  const nx = Math.max(0, (pick(cx, x) || { pos: gridOn ? Math.round(x / CELL) * CELL : x }).pos);
+  const ny = Math.max(0, (pick(cy, y) || { pos: gridOn ? Math.round(y / CELL) * CELL : y }).pos);
+
+  // Guides for everything that now lines up or is evenly spaced
+  const guides = [], eq = (a, b) => Math.abs(a - b) < 0.6;
+  for (const o of others) {
+    const top = Math.min(ny, o.y), bottom = Math.max(ny + h, o.y + o.h), left = Math.min(nx, o.x), right = Math.max(nx + w, o.x + o.w);
+    for (const oe of [o.x, o.x + o.w / 2, o.x + o.w]) if ([0, w / 2, w].some(off => eq(oe, nx + off))) guides.push({ t: 'v', x: oe, a: top, b: bottom });
+    for (const oe of [o.y, o.y + o.h / 2, o.y + o.h]) if ([0, h / 2, h].some(off => eq(oe, ny + off))) guides.push({ t: 'h', y: oe, a: left, b: right });
+    if (overlapY(o, ny)) {
+      const mid = (Math.max(o.y, ny) + Math.min(o.y + o.h, ny + h)) / 2;
+      const gr = nx - (o.x + o.w), gl = o.x - (nx + w);
+      if (gr > 0 && gapsX.has(Math.round(gr))) guides.push({ t: 'h', y: mid, a: o.x + o.w, b: nx, label: Math.round(gr) + ' px' });
+      if (gl > 0 && gapsX.has(Math.round(gl))) guides.push({ t: 'h', y: mid, a: nx + w, b: o.x, label: Math.round(gl) + ' px' });
+    }
+    if (overlapX(o, nx)) {
+      const mid = (Math.max(o.x, nx) + Math.min(o.x + o.w, nx + w)) / 2;
+      const gb = ny - (o.y + o.h), ga = o.y - (ny + h);
+      if (gb > 0 && gapsY.has(Math.round(gb))) guides.push({ t: 'v', x: mid, a: o.y + o.h, b: ny, label: Math.round(gb) + ' px' });
+      if (ga > 0 && gapsY.has(Math.round(ga))) guides.push({ t: 'v', x: mid, a: ny + h, b: o.y, label: Math.round(ga) + ' px' });
+    }
+  }
+  showGuides(guides);
+  return [nx, ny];
+}
+
+function draw(note) {
+  const el = document.createElement('div');
+  el.className = 'note';
+  note.el = el;
+  Object.assign(el.style, { left: note.x+'px', top: note.y+'px', background: note.colour });
+  const bar = document.createElement('div');
+  bar.className = 'bar'; bar.tabIndex = 0;
+  bar.setAttribute('aria-label', 'Move note with drag or arrow keys');
+  const paint = button('🎨', 'Apply selected colour', () => { note.colour = colour; el.style.background = colour; save(); });
+  const del = button('✕', 'Delete', async () => {
+    if (note.text.trim() && !await ask('Delete this?')) return;
+    notes.splice(notes.indexOf(note), 1); el.remove(); save();
+  });
+  bar.append(paint, del);
+  const text = document.createElement(note.kind === 'image' ? 'img' : 'textarea');
+  text.value = note.text; text.placeholder = 'Write here'; text.setAttribute('aria-label', 'Note text');
+  text.oninput = () => { note.text = text.value; save(); };
+
+  const move = (x, y) => {
+    note.x = Math.max(0, x); note.y = Math.max(0, y);
+    el.style.left = note.x+'px'; el.style.top = note.y+'px';
+  };
+  const front = () => {
+    // later in the DOM means on top; moving only the others keeps focus and pointer capture
+    while (el.nextSibling) canvas.insertBefore(el.nextSibling, el);
+    notes.push(...notes.splice(notes.indexOf(note), 1));
+    save();
+  };
+  el.addEventListener('focusin', front);
+  bar.onpointerdown = e => {
+    if (e.target.closest('button')) return;
+    front();
+    bar.setPointerCapture(e.pointerId);
+    const px = e.clientX, py = e.clientY, ox = note.x, oy = note.y;
+    bar.onpointermove = ev => { move(...snap(note, ox + (ev.clientX - px) / scale, oy + (ev.clientY - py) / scale)); mark(note); };
+    bar.onpointerup = bar.onpointercancel = () => { bar.onpointermove = null; mark(null); save(); };
+  };
+  bar.onkeydown = e => {
+    const d = { ArrowLeft:[-10,0], ArrowRight:[10,0], ArrowUp:[0,-10], ArrowDown:[0,10] }[e.key];
+    if (!d || e.target !== bar) return;
+    e.preventDefault(); move(note.x+d[0], note.y+d[1]); save();
+  };
+  el.append(bar, text);
+  if (note.kind === 'image') {
+    el.classList.add('image');
+    paint.remove();
+    text.src = note.src; text.alt = 'Uploaded image';
+    const size = () => { el.style.width = note.w+'px'; text.style.height = note.w * note.ratio + 'px'; };
+    const grip = document.createElement('div');
+    grip.className = 'grip'; grip.title = 'Resize image';
+    grip.onpointerdown = e => {
+      e.preventDefault(); front();
+      const w = note.w;
+      drag(grip, e, dx => { note.w = Math.max(80, toGrid(note.x + w + dx) - note.x); size(); });
+    };
+    el.append(grip);
+    size();
+  }
+  if (note.kind === 'text') {
+    el.classList.add('text');
+    el.style.background = 'rgba(255,255,255,.9)';
+    paint.remove();
+    text.placeholder = 'Type a description or instructions';
+    const size = () => { el.style.width = note.w+'px'; text.style.height = note.h+'px'; };
+    const smaller = button('A−', 'Smaller text', () => step(-1)), bigger = button('A+', 'Bigger text', () => step(1));
+    smaller.classList.add('fs'); bigger.classList.add('fs');
+    bar.insertBefore(smaller, del); bar.insertBefore(bigger, del);
+    const font = () => {
+      text.style.fontSize = note.size + 'px';
+      text.style.lineHeight = note.size > 24 ? '1.15' : '1.4';
+      smaller.disabled = note.size === SIZES[0]; bigger.disabled = note.size === SIZES[SIZES.length - 1];
+    };
+    const step = d => {
+      note.size = SIZES[Math.min(SIZES.length - 1, Math.max(0, SIZES.indexOf(note.size) + d))];
+      font();
+      if (text.scrollHeight > text.clientHeight) { note.h = Math.ceil(text.scrollHeight); size(); }
+      save();
+    };
+    font();
+    const grip = document.createElement('div');
+    grip.className = 'grip'; grip.title = 'Resize text box';
+    grip.onpointerdown = e => {
+      e.preventDefault(); front();
+      const w = note.w, h = note.h, chrome = el.offsetHeight - text.offsetHeight;
+      drag(grip, e, (dx, dy) => { note.w = Math.max(160, toGrid(note.x + w + dx) - note.x); note.h = Math.max(60, toGrid(note.y + chrome + h + dy) - note.y - chrome); size(); });
+    };
+    el.append(grip);
+    size();
+  }
+  if (note.locked) {
+    el.classList.add('locked');
+    text.readOnly = true; bar.tabIndex = -1; bar.onpointerdown = bar.onkeydown = null;
+    el.querySelector('.grip')?.remove(); del.remove(); paint.remove();
+    bar.querySelectorAll('.fs').forEach(b => b.remove());
+  }
+  canvas.append(el);
+  return text;
+}
+// Drag helper: calls onMove with the distance travelled in board units
+function drag(handle, e, onMove) {
+  handle.setPointerCapture(e.pointerId);
+  const px = e.clientX, py = e.clientY;
+  handle.onpointermove = ev => onMove((ev.clientX - px) / scale, (ev.clientY - py) / scale);
+  handle.onpointerup = handle.onpointercancel = () => { handle.onpointermove = null; mark(null); save(); };
+}
+
+const area = z => z.w * z.h;
+const centreIn = (n, z) => {
+  const x = n.x + n.el.offsetWidth / 2, y = n.y + n.el.offsetHeight / 2;
+  return x > z.x && x < z.x + z.w && y > z.y && y < z.y + z.h;
+};
+// Everything held by a section: notes, text boxes, images and smaller sections whose centre is inside it
+const inside = z => [...notes, ...sections.filter(o => o !== z && area(o) < area(z))].filter(n => centreIn(n, z));
+// Bigger sections sit lower so a section inside another stays reachable
+function restack() {
+  sections.slice().sort((a, b) => area(b) - area(a)).forEach((z, i) => { if (z.el) z.el.style.zIndex = String(-1000 + i); });
+}
+// Highlight the smallest section under the item being dragged
+function mark(item) {
+  document.querySelectorAll('.section.target').forEach(e => e.classList.remove('target'));
+  if (!item) { showGuides([]); return; }
+  const hit = sections.filter(z => z !== item && centreIn(item, z) && (!item.w || !item.h || area(z) > area(item)) && !(item.title !== undefined && area(z) <= area(item)))
+    .sort((a, b) => area(a) - area(b))[0];
+  hit?.el.classList.add('target');
+}
+
+function drawSection(z) {
+  const el = document.createElement('div');
+  el.className = 'section';
+  z.el = el;
+  const place = () => Object.assign(el.style, { left: z.x+'px', top: z.y+'px', width: z.w+'px', height: z.h+'px' });
+  const bar = document.createElement('div');
+  bar.className = 'bar'; bar.tabIndex = 0;
+  bar.setAttribute('aria-label', 'Move section with drag or arrow keys');
+  const title = document.createElement('input');
+  title.value = z.title; title.placeholder = 'Section title'; title.setAttribute('aria-label', 'Section title');
+  const fit = () => { title.size = Math.max(10, title.value.length + 2); };
+  title.oninput = () => { z.title = title.value; fit(); save(); };
+  fit();
+  const del = button('✕', 'Delete section (notes stay)', async () => {
+    if (!await ask('Delete this section? Its notes will stay.')) return;
+    sections.splice(sections.indexOf(z), 1); el.remove(); save();
+  });
+  const handle = document.createElement('span');
+  handle.textContent = '✥';
+  const hexA = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; };
+  const paintFill = () => { el.style.background = z.fill ? hexA(z.fill, .5) : ''; el.classList.toggle('filled', !!z.fill); };
+  const fillBtn = button('🎨', 'Colour this section with the selected colour', () => { z.fill = colour; paintFill(); save(); });
+  const clearBtn = button('⊘', 'Remove the section colour', () => { delete z.fill; paintFill(); save(); });
+  bar.style.justifyContent = 'flex-start';
+  fillBtn.style.marginLeft = 'auto';
+  bar.append(handle, title, fillBtn, clearBtn, del);
+  paintFill();
+
+  // Returns a function that shifts the section and the notes it held at the start
+  const mover = useSnap => {
+    const held = inside(z).map(n => [n, n.x, n.y]), ox = z.x, oy = z.y;
+    return (dx, dy) => {
+      if (useSnap) { const [sx, sy] = snap(z, ox + dx, oy + dy, held.map(h => h[0])); dx = sx - ox; dy = sy - oy; }
+      dx = Math.max(dx, -Math.min(ox, ...held.map(h => h[1])));
+      dy = Math.max(dy, -Math.min(oy, ...held.map(h => h[2])));
+      z.x = ox + dx; z.y = oy + dy; place();
+      held.forEach(([n, x, y]) => { n.x = x + dx; n.y = y + dy; n.el.style.left = n.x+'px'; n.el.style.top = n.y+'px'; });
+      mark(z);
+    };
+  };
+  bar.onpointerdown = e => { if (!e.target.closest('button, input')) drag(bar, e, mover(true)); };
+  bar.onkeydown = e => {
+    const d = { ArrowLeft:[-10,0], ArrowRight:[10,0], ArrowUp:[0,-10], ArrowDown:[0,10] }[e.key];
+    if (!d || e.target !== bar) return;
+    e.preventDefault(); mover(false)(...d); save();
+  };
+  const grip = document.createElement('div');
+  grip.className = 'grip'; grip.title = 'Resize section';
+  grip.onpointerdown = e => {
+    e.preventDefault();
+    const w = z.w, h = z.h;
+    drag(grip, e, (dx, dy) => { z.w = Math.max(240, toGrid(z.x + w + dx) - z.x); z.h = Math.max(160, toGrid(z.y + h + dy) - z.y); place(); restack(); });
+  };
+  el.append(bar, grip);
+  if (z.locked) {
+    el.classList.add('locked');
+    title.readOnly = true; bar.tabIndex = -1; bar.onpointerdown = bar.onkeydown = null;
+    del.remove(); grip.remove(); handle.remove(); fillBtn.remove(); clearBtn.remove();
+  }
+  place();
+  canvas.append(el);
+  return title;
+}
+function render() { canvas.replaceChildren(guideLayer); sections.forEach(drawSection); notes.forEach(draw); restack(); updateSize(); }
+
+document.getElementById('addSection').onclick = () => {
+  const step = (sections.length % 6) * 30;
+  const z = { x: board.scrollLeft/scale+30+step, y: board.scrollTop/scale+30+step, w: 480, h: 360, title: '', fill: colour };
+  sections.push(z); drawSection(z).focus(); restack(); save();
+};
+
+Object.entries(colours).forEach(([name, value]) => {
+  const b = button('', name, () => {
+    colour = value;
+    document.querySelectorAll('.swatch').forEach(s => s.setAttribute('aria-pressed', s === b));
+  });
+  b.className = 'swatch'; b.style.background = value; b.setAttribute('aria-pressed', value === colour);
+  document.getElementById('swatches').append(b);
+});
+
+document.getElementById('add').onclick = () => {
+  const step = (notes.length % 6) * 24;
+  const note = { x: board.scrollLeft/scale+20+step, y: board.scrollTop/scale+20+step, text: '', colour };
+  notes.push(note); draw(note).focus(); save();
+};
+document.getElementById('addText').onclick = () => {
+  const step = (notes.length % 6) * 24;
+  const note = { kind: 'text', x: board.scrollLeft/scale+20+step, y: board.scrollTop/scale+20+step, w: 320, h: 110, size: 16, text: '', colour: colours.Yellow };
+  notes.push(note); draw(note).focus(); save();
+};
+const picture = document.getElementById('picture');
+picture.onchange = () => {
+  const chosen = picture.files[0];
+  picture.value = '';
+  if (!chosen) return;
+  const reader = new FileReader(), img = new Image();
+  const failed = () => ask('That image could not be opened. Try a JPG or PNG.');
+  img.onerror = reader.onerror = failed;
+  img.onload = () => {
+    const iw = img.naturalWidth || 600, ih = img.naturalHeight || 400;
+    const shrink = Math.min(1, 1200 / Math.max(iw, ih));
+    const c = document.createElement('canvas');
+    c.width = Math.round(iw * shrink); c.height = Math.round(ih * shrink);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    const note = { kind: 'image', src: c.toDataURL('image/webp', 0.85), x: board.scrollLeft/scale+20, y: board.scrollTop/scale+20,
+      w: Math.min(320, c.width), ratio: c.height / c.width, text: '', colour: colours.Yellow };
+    note.w = Math.max(80, note.w);
+    notes.push(note); draw(note); save();
+  };
+  reader.onload = () => img.src = reader.result;
+  reader.readAsDataURL(chosen);
+};
+document.getElementById('export').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ notes, sections }, skipEl, 2)], { type:'application/json' }));
+  a.download = 'sticky-notes.json'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+const file = document.getElementById('file');
+document.getElementById('import').onclick = () => file.click();
+file.onchange = async () => {
+  try {
+    const data = JSON.parse(await file.files[0].text());
+    const loaded = clean(Array.isArray(data) ? data : data.notes);
+    const zones = cleanSections(data.sections || []);
+    if (!(notes.length || sections.length) || await ask('Replace the current board?')) { notes = loaded; sections = zones; render(); save(); }
+  } catch { ask('That file is not a saved sticky notes board.'); }
+  file.value = '';
+};
+document.getElementById('clear').onclick = async () => {
+  if ((notes.length || sections.length) && await ask('Delete every note and section?')) { notes = []; sections = []; render(); save(); }
+};
+// Zoom, keeping the point (cx, cy) of the visible board still
+function zoom(next, cx = board.clientWidth / 2, cy = board.clientHeight / 2) {
+  next = Math.min(2, Math.max(0.25, next));
+  const x = (board.scrollLeft + cx) / scale, y = (board.scrollTop + cy) / scale;
+  scale = next;
+  canvas.style.transform = `scale(${scale})`;
+  updateSize();
+  board.style.setProperty('--cell', 24 * scale + 'px');
+  board.scrollLeft = x * scale - cx;
+  board.scrollTop = y * scale - cy;
+  document.getElementById('reset').textContent = Math.round(scale * 100) + '%';
+}
+document.getElementById('in').onclick = () => zoom(scale * 1.2);
+document.getElementById('out').onclick = () => zoom(scale / 1.2);
+document.getElementById('reset').onclick = () => zoom(1);
+
+const local = (x, y) => { const r = board.getBoundingClientRect(); return [x - r.left, y - r.top]; };
+board.addEventListener('wheel', e => {
+  if (!e.ctrlKey && !e.metaKey) return;
+  e.preventDefault();
+  zoom(scale * Math.exp(-Math.max(-50, Math.min(50, e.deltaY)) * 0.005), ...local(e.clientX, e.clientY));
+}, { passive: false });
+
+let pinch = 0;
+board.addEventListener('touchmove', e => {
+  if (e.touches.length !== 2) return;
+  e.preventDefault();
+  const [a, b] = e.touches;
+  const d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+  if (pinch) zoom(scale * d / pinch, ...local((a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2));
+  pinch = d;
+}, { passive: false });
+board.addEventListener('touchend', () => pinch = 0);
+board.addEventListener('touchcancel', () => pinch = 0);
+// Pan: hold Space and drag, or drag with the middle mouse button
+let spaceDown = false, panning = null;
+const typingIn = t => t && (t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable || (t.tagName === 'INPUT' && t.type !== 'file') || (t.tagName === 'BUTTON' && t.matches(':focus-visible')));
+const setPan = on => { spaceDown = on; board.classList.toggle('pan', on); };
+addEventListener('keydown', e => {
+  if (e.code !== 'Space' || typingIn(e.target) || document.getElementById('dialog').open || e.ctrlKey || e.metaKey) return;
+  e.preventDefault();
+  setPan(true);
+});
+addEventListener('keyup', e => {
+  if (e.code !== 'Space' || typingIn(e.target)) return;
+  e.preventDefault();
+  setPan(false);
+});
+addEventListener('blur', () => setPan(false));
+// After a mouse click, let go of the button's focus so Space pans instead of pressing it again
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('button'); if (b && e.detail > 0) b.blur(); }, true);
+board.addEventListener('mousedown', e => { if (e.button === 1) e.preventDefault(); });
+board.addEventListener('pointerdown', e => {
+  if (!(spaceDown && e.button === 0) && e.button !== 1) return;
+  e.preventDefault(); e.stopPropagation();
+  panning = { id: e.pointerId, x: e.clientX, y: e.clientY, left: board.scrollLeft, top: board.scrollTop };
+  board.setPointerCapture(e.pointerId);
+  board.classList.add('panning');
+}, true);
+board.addEventListener('pointermove', e => {
+  if (!panning || e.pointerId !== panning.id) return;
+  board.scrollLeft = panning.left - (e.clientX - panning.x);
+  board.scrollTop = panning.top - (e.clientY - panning.y);
+});
+const endPan = () => { panning = null; board.classList.remove('panning'); };
+board.addEventListener('pointerup', endPan);
+board.addEventListener('pointercancel', endPan);
+
+const gridBtn = document.getElementById('grid');
+function showGrid() {
+  board.classList.toggle('nogrid', !gridOn);
+  gridBtn.textContent = 'Grid: ' + (gridOn ? 'On' : 'Off');
+  gridBtn.setAttribute('aria-pressed', gridOn);
+}
+gridBtn.onclick = () => {
+  gridOn = !gridOn;
+  try { localStorage.setItem('sticky-notes-grid', gridOn ? 'on' : 'off'); } catch {}
+  showGrid();
+};
+showGrid();
+
+function download(name, type, content) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([content], { type }));
+  a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+const activity = document.getElementById('activity');
+activity.onclick = () => {
+  // Teacher: lock the framework. Student: keep the locks as they are.
+  const lock = item => starter ? item : { ...item, locked: true };
+  const data = {
+    id: Date.now().toString(36),
+    notes: notes.map(n => n.kind ? lock(n) : n),
+    sections: sections.map(lock)
+  };
+  const page = pristine.cloneNode(true);
+  page.querySelector('#starter').textContent = JSON.stringify(data, skipEl).replace(/</g, '\\u003c');
+  download(starter ? 'my-work.html' : 'activity.html', 'text/html', '<!DOCTYPE html>\n' + page.outerHTML);
+};
+if (starter) {
+  activity.textContent = 'Save my work';
+  const reset = document.getElementById('clear');
+  reset.textContent = 'Start again';
+  reset.onclick = async () => {
+    if (!await ask('Remove your changes and go back to the start?')) return;
+    notes = clean(starter.notes); sections = cleanSections(starter.sections); render(); save();
+  };
+}
+const root = document.documentElement, themeBtn = document.getElementById('theme');
+function theme(dark) {
+  root.classList.toggle('dark', dark);
+  themeBtn.textContent = dark ? '☀️ Light' : '🌙 Dark';
+}
+let saved = null;
+try { saved = localStorage.getItem('sticky-notes-theme'); } catch {}
+theme(saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+themeBtn.onclick = () => {
+  const dark = !root.classList.contains('dark');
+  theme(dark);
+  try { localStorage.setItem('sticky-notes-theme', dark ? 'dark' : 'light'); } catch {}
+};
+// Layout: auto picks a side panel for large screens with a mouse, a top bar otherwise
+const layoutBtn = document.getElementById('layout');
+const wide = matchMedia('(min-width: 900px) and (pointer: fine)');
+let layoutMode = 'auto';
+try { layoutMode = localStorage.getItem('sticky-notes-layout') || 'auto'; } catch {}
+if (!['auto', 'side', 'top'].includes(layoutMode)) layoutMode = 'auto';
+function applyLayout() {
+  const side = layoutMode === 'side' || (layoutMode === 'auto' && wide.matches);
+  root.classList.toggle('side', side);
+  layoutBtn.textContent = 'Layout: ' + { auto: 'Auto', side: 'Side', top: 'Top' }[layoutMode];
+}
+layoutBtn.onclick = () => {
+  layoutMode = { auto: 'side', side: 'top', top: 'auto' }[layoutMode];
+  try { localStorage.setItem('sticky-notes-layout', layoutMode); } catch {}
+  applyLayout();
+};
+wide.addEventListener?.('change', applyLayout);
+applyLayout();
+const snapBtn = document.getElementById('snap');
+function showSnap() { snapBtn.textContent = 'Snap: ' + (snapOn ? 'On' : 'Off'); snapBtn.setAttribute('aria-pressed', snapOn); }
+snapBtn.onclick = () => {
+  snapOn = !snapOn;
+  try { localStorage.setItem('sticky-notes-snap', snapOn ? 'on' : 'off'); } catch {}
+  showSnap();
+};
+showSnap();
+render();
+</script>
+</body>
+</html>
