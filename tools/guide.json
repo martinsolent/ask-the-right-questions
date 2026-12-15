@@ -4,7 +4,6 @@
   "steps": [
     {
       "title": "Aim and audience",
-      "time": "10 min",
       "section": 0,
       "task": "Write down the app, what you want to find out, and who you will ask.",
       "stuck": [
@@ -16,7 +15,6 @@
     },
     {
       "title": "Consent and introduction",
-      "time": "10 min",
       "section": 1,
       "task": "Draft a short introduction and one consent question.",
       "stuck": [
@@ -28,7 +26,6 @@
     },
     {
       "title": "Fix the questions",
-      "time": "15 min",
       "section": 2,
       "task": "Find the rule each orange question breaks, then write a better version beside it.",
       "stuck": [
@@ -41,7 +38,6 @@
     },
     {
       "title": "Main questions",
-      "time": "20 min",
       "section": 3,
       "task": "Each person writes three or four closed questions, with at least five options on every scale.",
       "stuck": [
@@ -53,7 +49,6 @@
     },
     {
       "title": "Open questions",
-      "time": "10 min",
       "section": 4,
       "task": "Write two or three questions that people answer in their own words.",
       "stuck": [
@@ -65,7 +60,6 @@
     },
     {
       "title": "Order the survey",
-      "time": "10 min",
       "section": 5,
       "task": "Put your notes in the order people will see them.",
       "stuck": [
@@ -77,7 +71,6 @@
     },
     {
       "title": "Peer review and pilot",
-      "time": "15 min",
       "section": 6,
       "task": "Check another group's survey against the rules, then revise your own.",
       "stuck": [
@@ -89,7 +82,6 @@
     },
     {
       "title": "Build it in JISC",
-      "time": "",
       "section": 7,
       "task": "Type the final survey into JISC Online Surveys and hand in your work.",
       "stuck": [

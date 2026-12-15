@@ -12,18 +12,18 @@ The whole plan sits on one [Sticky Notes](https://github.com/martinsolent/sticky
 
 ## The stages
 
-It takes about 90 minutes. The times are on the board and in the guide.
+Groups work through the stages in order, at their own pace.
 
-| Stage | Time | What the group produces |
-| --- | --- | --- |
-| 1. Aim and audience | 10 min | The app, what they want to find out, and who they will ask |
-| 2. Consent and introduction | 10 min | A short introduction and one consent question |
-| 3. Fix the questions | 15 min | Better versions of five poor questions |
-| 4. Main questions | 20 min | Three or four closed questions each, on labelled scales |
-| 5. Open questions | 10 min | Two or three open questions |
-| 6. Order the survey | 10 min | Notes arranged page by page, with a screening question if needed |
-| 7. Peer review and pilot | 15 min | Feedback on another group's survey, a revised survey, one pilot test |
-| 8. Build it in JISC | After the session | The survey itself, plus a link to hand in |
+| Stage | What the group produces |
+| --- | --- |
+| 1. Aim and audience | The app, what they want to find out, and who they will ask |
+| 2. Consent and introduction | A short introduction and one consent question |
+| 3. Fix the questions | Better versions of five poor questions |
+| 4. Main questions | Three or four closed questions each, on labelled scales |
+| 5. Open questions | Two or three open questions |
+| 6. Order the survey | Notes arranged page by page, with a screening question if needed |
+| 7. Peer review and pilot | Feedback on another group's survey, a revised survey, one pilot test |
+| 8. Build it in JISC | The survey itself, built after the session, plus a link to hand in |
 
 ## The six rules
 
@@ -40,7 +40,7 @@ The board also lists some guidelines from the same handout: ask the important qu
 
 ## What you need
 
-- About 90 minutes, then some time after the session for building the survey
+- A session for stages 1 to 7, and some time afterwards for each group to build its survey
 - Groups of three or four, with a laptop or computer each, or one between the group
 - A JISC Online Surveys account for each group
 - An app the students have used. You can let each group choose, or pick one for the whole class.
@@ -51,12 +51,12 @@ The board also lists some guidelines from the same handout: ask the important qu
 
 1. Decide whether groups choose their own app or share one. A shared app makes peer review easier, because the other group already knows what the questions are about.
 2. Put the link on your VLE, or download `index.html` from this repository and upload it as a file. Students open it in a browser.
-3. Watch the [walkthrough video](https://martinsolent.github.io/survey-planning/about.html) yourself, and play it to the class if you like. It runs for just over three minutes.
+3. Watch the [walkthrough video](https://martinsolent.github.io/survey-planning/about.html) yourself, and play it to the class if you like.
 4. Tell students to ask you to look at their survey before they send the link to anyone.
 
 **During**
 
-1. Start the groups on stage 1 and keep to the times on the board. Stages 3 and 4 are where most groups need help.
+1. Start the groups on stage 1 and let them move on when they're ready. Stages 3 and 4 are where most groups need help.
 2. Walk round and ask groups to read you a question aloud. Most problems show up when it's said out loud.
 3. If a group is stuck, point them to the Stuck box under their stage in the guide before you step in.
 4. At stage 7, tell groups to swap boards. They use the teal notes to check the other group's survey against the six rules.

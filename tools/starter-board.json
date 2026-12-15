@@ -15,7 +15,7 @@
       "y": 130,
       "w": 700,
       "h": 218,
-      "text": "You are going to plan a survey about an app: what people think of using it, or what they thought when they used it. Work through the sections from left to right, one at a time. About 90 minutes in all, in groups of three or four.\n\nThe notes already on the board are prompts and examples. Change them, replace them or add your own. At the end you will type your survey into JISC Online Surveys. Ask your tutor to look at it before you send the link to anyone.",
+      "text": "You are going to plan a survey about an app: what people think of using it, or what they thought when they used it. Work through the sections from left to right, one at a time. It is a group activity, for three or four people.\n\nThe notes already on the board are prompts and examples. Change them, replace them or add your own. At the end you will type your survey into JISC Online Surveys. Ask your tutor to look at it before you send the link to anyone.",
       "kind": "text",
       "size": 16,
       "colour": "#ffffff"
@@ -373,49 +373,49 @@
       "y": 427,
       "w": 680,
       "h": 628,
-      "title": "1. Aim and audience (10 min)"
+      "title": "1. Aim and audience"
     },
     {
       "x": 720,
       "y": 427,
       "w": 680,
       "h": 651,
-      "title": "2. Consent and introduction (10 min)"
+      "title": "2. Consent and introduction"
     },
     {
       "x": 1440,
       "y": 427,
       "w": 680,
       "h": 628,
-      "title": "3. Fix the questions (15 min)"
+      "title": "3. Fix the questions"
     },
     {
       "x": 0,
       "y": 1148,
       "w": 680,
       "h": 651,
-      "title": "4. Main questions (20 min)"
+      "title": "4. Main questions"
     },
     {
       "x": 720,
       "y": 1148,
       "w": 680,
       "h": 651,
-      "title": "5. Open questions (10 min)"
+      "title": "5. Open questions"
     },
     {
       "x": 1440,
       "y": 1148,
       "w": 680,
       "h": 874,
-      "title": "6. Order the survey (10 min)"
+      "title": "6. Order the survey"
     },
     {
       "x": 0,
       "y": 2092,
       "w": 680,
       "h": 674,
-      "title": "7. Peer review and pilot (15 min)"
+      "title": "7. Peer review and pilot"
     },
     {
       "x": 720,

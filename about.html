@@ -56,7 +56,6 @@ details.transcript p { color: var(--text); font-size: 16px; }
 .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; max-width: 760px; }
 .steps li { counter-increment: s; display: flex; gap: 14px; align-items: flex-start; }
 .steps li::before { content: counter(s); flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--note); color: #1f2328; border: 1px solid var(--note-line); font-weight: 700; display: grid; place-items: center; margin-top: 1px; }
-.time { color: var(--muted); font-size: 15px; margin-left: 4px; }
 .task { color: var(--muted); }
 
 .guide { max-width: 800px; display: grid; gap: 8px; }
@@ -133,12 +132,12 @@ footer .links { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
           <track kind="captions" src="walkthrough.vtt" srclang="en" label="English">
           Your browser can't play this video. The transcript below has the same information.
         </video>
-        <p>3 minutes 13 seconds, with a narrator. Captions are available from the video controls.</p>
+        <p>With a narrator. Captions are available from the video controls.</p>
         <details class="transcript">
           <summary>Read the transcript</summary>
-          <h3>What this is</h3><p>This is a survey planning activity. Your group plans a survey about an app that people use, or have used, and then builds it in Jisc Online Surveys. It takes about ninety minutes, in groups of three or four, and you plan it all on a sticky note board.</p>
+          <h3>What this is</h3><p>This is a survey planning activity. Your group plans a survey about an app that people use, or have used, and then builds it in Jisc Online Surveys. It&#x27;s for groups of three or four, and you plan it all on a sticky note board.</p>
           <h3>The guide panel</h3><p>The guide on the right lists the eight stages, in order. Tick a stage when your group has finished it. Go to stage takes you to that part of the board. If you get stuck, open the Stuck box under a stage for ideas. The Close button hides the guide when you want more room.</p>
-          <h3>Stage 1: aim and audience</h3><p>Stage one is the aim and the audience. You have ten minutes. Decide which app you&#x27;re asking about, what you want to find out, and who you&#x27;ll ask. Pick an app everyone in the group has used, and keep the aim small. One app and one question about it is plenty.</p>
+          <h3>Stage 1: aim and audience</h3><p>Stage one is the aim and the audience. Decide which app you&#x27;re asking about, what you want to find out, and who you&#x27;ll ask. Pick an app everyone in the group has used, and keep the aim small. One app and one question about it is plenty.</p>
           <h3>Stage 2: introduction and consent</h3><p>Stage two is the introduction and consent. Say who you are, how long it takes, that taking part is voluntary, what happens to the answers, and who to contact. Then write one consent question. Keep it to a plain yes or no.</p>
           <h3>Stage 3: fix the questions</h3><p>In stage three, every orange note is a poor question. Work out which of the six rules it breaks, then write a better version on a new note beside it. If a question has an &quot;and&quot; in it, it might be two questions. If it asks people to agree or disagree, turn it into a real question.</p>
           <h3>Stage 4: main questions</h3><p>Stage four is where you write your main questions. Each person writes three or four. Every scale needs at least five options, with a word on every one. Keep Not applicable on its own, away from the scale. If you&#x27;re not sure where to start, pick one thing people do in the app, and ask how easy it was.</p>
@@ -157,15 +156,15 @@ footer .links { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
   <section id="stages">
     <div class="wrap">
       <h2>The eight stages</h2>
-      <p class="sub">About 90 minutes in all. The same list sits in the guide panel on the right of the task, where groups can tick each stage off.</p>
+      <p class="sub">The same list sits in the guide panel on the right of the task, where groups can tick each stage off.</p>
       <ol class="steps">
-        <li><div><strong>Aim and audience</strong> <span class="time">10 min</span><br><span class="task">Write down the app, what you want to find out, and who you will ask.</span></div></li>
-        <li><div><strong>Consent and introduction</strong> <span class="time">10 min</span><br><span class="task">Draft a short introduction and one consent question.</span></div></li>
-        <li><div><strong>Fix the questions</strong> <span class="time">15 min</span><br><span class="task">Find the rule each orange question breaks, then write a better version beside it.</span></div></li>
-        <li><div><strong>Main questions</strong> <span class="time">20 min</span><br><span class="task">Each person writes three or four closed questions, with at least five options on every scale.</span></div></li>
-        <li><div><strong>Open questions</strong> <span class="time">10 min</span><br><span class="task">Write two or three questions that people answer in their own words.</span></div></li>
-        <li><div><strong>Order the survey</strong> <span class="time">10 min</span><br><span class="task">Put your notes in the order people will see them.</span></div></li>
-        <li><div><strong>Peer review and pilot</strong> <span class="time">15 min</span><br><span class="task">Check another group&#x27;s survey against the rules, then revise your own.</span></div></li>
+        <li><div><strong>Aim and audience</strong><br><span class="task">Write down the app, what you want to find out, and who you will ask.</span></div></li>
+        <li><div><strong>Consent and introduction</strong><br><span class="task">Draft a short introduction and one consent question.</span></div></li>
+        <li><div><strong>Fix the questions</strong><br><span class="task">Find the rule each orange question breaks, then write a better version beside it.</span></div></li>
+        <li><div><strong>Main questions</strong><br><span class="task">Each person writes three or four closed questions, with at least five options on every scale.</span></div></li>
+        <li><div><strong>Open questions</strong><br><span class="task">Write two or three questions that people answer in their own words.</span></div></li>
+        <li><div><strong>Order the survey</strong><br><span class="task">Put your notes in the order people will see them.</span></div></li>
+        <li><div><strong>Peer review and pilot</strong><br><span class="task">Check another group&#x27;s survey against the rules, then revise your own.</span></div></li>
         <li><div><strong>Build it in JISC</strong><br><span class="task">Type the final survey into JISC Online Surveys and hand in your work.</span></div></li>
         
       </ol>
@@ -223,7 +222,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
       <p class="sub">The full notes, including answers for stage 3, are in the README.</p>
       <div class="cards">
         <div class="card"><h3>Before the session</h3><p>Decide whether each group picks its own app or the class shares one. Put the link on your VLE, or upload <code>index.html</code> as a file.</p></div>
-        <div class="card"><h3>During the session</h3><p>Keep to the times on the board. Ask groups to read a question aloud, and send them to the Stuck box before you step in.</p></div>
+        <div class="card"><h3>During the session</h3><p>Let groups move on when they're ready. Ask groups to read a question aloud, and send them to the Stuck box before you step in.</p></div>
         <div class="card"><h3>After the session</h3><p>Each group builds its survey in JISC Online Surveys, then presses Save my work and hands in that file with the link to the survey.</p></div>
       </div>
     </div>

@@ -25,7 +25,6 @@ html.guide-open #board { margin-right: var(--guide-w); }
 #guide .top { display: flex; gap: 8px; align-items: flex-start; }
 #guide .top input { width: 20px; height: 20px; margin: 1px 0 0; flex: none; }
 #guide .top label { font-weight: 600; font-size: 15px; line-height: 1.3; cursor: pointer; }
-#guide .top .time { font-weight: 400; color: #6b7480; font-size: 13px; white-space: nowrap; }
 #guide .task { margin: 6px 0 8px 28px; }
 #guide .acts { margin-left: 28px; display: flex; gap: 6px; flex-wrap: wrap; align-items: flex-start; }
 #guide .acts button { font-size: 13px; padding: 4px 8px; }
@@ -40,7 +39,7 @@ html.guide-open #board { margin-right: var(--guide-w); }
 #guide button:focus-visible, #guide summary:focus-visible, #guide input:focus-visible, #guideBtn:focus-visible { outline: 3px solid #2f7fd1; outline-offset: 2px; }
 html.dark #guide { background: #1d2329; color: #e6e9ec; border-color: #3a444d; }
 html.dark #guide .gh { border-color: #333b43; }
-html.dark #guide .progress, html.dark #guide .top .time { color: #9aa7b3; }
+html.dark #guide .progress { color: #9aa7b3; }
 html.dark #guide li.step { background: #232b32; border-color: #3a444d; }
 html.dark #guide li.step.done { background: #1f2f22; border-color: #3d6a43; }
 html.dark #guide details summary { color: #7db4f0; }
@@ -78,7 +77,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const li = el('li', { className: 'step' });
     const box = el('input', { type: 'checkbox', id: 'gs' + i, checked: done.includes(i) });
     const label = el('label', { htmlFor: 'gs' + i }, (i + 1) + '. ' + s.title);
-    if (s.time) label.append(' ', el('span', { className: 'time', textContent: '(' + s.time + ')' }));
     li.append(el('div', { className: 'top' }, box, label), el('p', { className: 'task', textContent: s.task }));
     const go = el('button', { type: 'button', textContent: 'Go to stage' });
     go.onclick = () => {
@@ -140,7 +138,7 @@ def inject(html):
 
 if __name__ == '__main__':
     if len(sys.argv) != 3:
-        sys.exit('Usage: python3 add_guide.py activity.html index.html')
+        sys.exit('Usage: python3 add_guide.py input.html output.html')
     page = open(sys.argv[1], encoding='utf-8').read()
     if 'id="guide-data"' in page:
         # Already has a guide panel: swap in the wording from guide.json
