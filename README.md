@@ -6,8 +6,8 @@ A group activity for UX students. In threes or fours, students plan a survey abo
 
 The whole plan sits on one [Sticky Notes](https://github.com/martinsolent/sticky-notes) board. A guide panel on the right lists the eight stages in order, with ideas to try if a group gets stuck. The rules the students work to come from the handout *Best practices for creating survey questions*.
 
-- [Open the task](https://martinsolent.github.io/ask-the-questions/)
-- [About page and video walkthrough](https://martinsolent.github.io/ask-the-questions/about.html)
+- [Open the task](https://martinsolent.github.io/ask-the-right-uestions/)
+- [About page and video walkthrough](https://martinsolent.github.io/ask-the-right-questions/about.html)
 - [Sticky Notes](https://github.com/martinsolent/sticky-notes), the board the task is built on
 
 ## The stages
